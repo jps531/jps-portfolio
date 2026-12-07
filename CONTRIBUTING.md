@@ -61,7 +61,13 @@ pnpm build && pnpm start  # the static export (out/), served locally the way S3 
 | `scripts/release.mjs`                                                          | Its tests in `scripts/release.test.mjs`.                                                                                                                                                            |
 | Anything in `public/`                                                          | It's published as it is, at the site's root. Keep photos at the size the page draws them at (the export check fails on any file over 1 MiB), and don't put anything there that shouldn't be public. |
 | `scripts/check-export.mjs`                                                     | Its tests in `scripts/check-export.test.mjs`.                                                                                                                                                       |
-| A command or check                                                             | This file's commands, and `.github/workflows/ci.yml`.                                                                                                                                               |
+| A command or check                                                             | This file's commands, `.github/workflows/ci.yml`, and `deploy.yml` if a deploy runs it too.                                                                                                         |
+
+## Deploys
+
+Every merge to `main` deploys once CI passes on it: the Deploy workflow (`.github/workflows/deploy.yml`)
+builds the export, copies it to S3 and clears CloudFront's cache. [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
+covers the AWS setup, deploying again and going back to an earlier commit.
 
 ## Releases
 

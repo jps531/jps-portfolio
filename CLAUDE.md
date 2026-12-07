@@ -33,8 +33,11 @@ human voice.
 
 ## The site
 
-- It isn't deployed yet. It builds as a static export (`out/`), for S3 and CloudFront. When it's live,
-  this section says where, and how a merge reaches it.
+- It isn't live yet. It builds as a static export (`out/`). Once CI passes on `main`, the Deploy
+  workflow copies it to S3 behind CloudFront, for `jeffreypaulsullivan.com`; the AWS setup and the
+  move from Amplify are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). When it's live, this section
+  says so.
+- **Every merge to `main` deploys.** Don't merge anything that isn't ready for visitors.
 - Everything in `public/` is published. Don't add a file there that shouldn't be public.
 - **Show a mockup in chat before changing anything visitors see**, and wait for a yes.
 - **Accessibility is part of done:** WCAG 2.2 AA. Check light mode, dark mode and a phone-sized
