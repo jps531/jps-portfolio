@@ -1,7 +1,8 @@
 # Deployment
 
 The site is a static export: `pnpm build` writes it to `out/` as plain files. It's served from a
-private S3 bucket through CloudFront, at `jeffreypaulsullivan.com`.
+private S3 bucket through CloudFront, at `jeffreypaulsullivan.com` and `www.jeffreypaulsullivan.com`,
+live since 7 December 2026.
 
 ## How a change reaches the site
 
@@ -27,8 +28,8 @@ are deployed.
 
 ## One-time setup
 
-Do these in order. Steps 1 to 5 don't touch the live domain; the old Amplify site keeps serving
-until step 7.
+This is done; it's kept here to check the settings against, or to set it up again. Do the steps
+in order. Steps 1 to 5 don't touch the live domain.
 
 ### 1. The bucket
 
@@ -175,7 +176,9 @@ few minutes between the two steps below.
    record and an **AAAA** record that are an **Alias** to the distribution. If a record Amplify made
    for either name is still there (an A alias or a CNAME), delete it first.
 4. Open `https://jeffreypaulsullivan.com` and `https://www.jeffreypaulsullivan.com`, and check that
-   the footer shows the version just deployed.
+   the footer shows the version just deployed. A network that looked up a name while it had no
+   record may keep answering "not found" for a while: up to the last number in the zone's SOA
+   record, in seconds (Route 53 sets 86400, a day). `nslookup NAME ns-….awsdns-….com`, with one
+   of the zone's name servers, shows what Route 53 itself answers; a phone on mobile data shows
+   what the rest of the internet sees.
 5. Once the new site has been up for a while, delete the old Amplify app.
-
-When the site is live, update CLAUDE.md ("The site") and the README to say so.
