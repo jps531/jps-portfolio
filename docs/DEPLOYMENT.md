@@ -54,16 +54,23 @@ validation records; the certificate is issued once they're found.
 
 CloudFront → Create distribution:
 
-- **Origin:** the bucket (its S3 address, not a website endpoint), with **Origin access control**.
-  Create a new control, then copy the bucket policy CloudFront offers into the bucket's
-  Permissions → Bucket policy.
-- **Viewer protocol policy:** Redirect HTTP to HTTPS.
-- **Cache policy:** CachingOptimized. **Response headers policy:** SecurityHeadersPolicy.
-- **Default root object:** `index.html`.
+- **Origin:** the bucket's S3 address (`BUCKET.s3.REGION.amazonaws.com`, not a website
+  endpoint), with no origin path.
+- **Private access:** tick **Allow private S3 bucket access to CloudFront**. CloudFront then
+  creates an origin access control and adds the bucket policy that lets it read the bucket.
+  (On a console that doesn't offer that box, choose **Origin access control**, create a new
+  control, and copy the bucket policy it offers into the bucket's Permissions → Bucket policy.)
+- **Origin and cache settings:** the recommended ones.
 - **Alternate domain names and certificate:** leave empty for now (step 7).
-- After it's created, under **Error pages**, add a custom error response for **403** and one for
-  **404**. Each responds with `/404.html` and HTTP code **404**. S3 answers 403, not 404, for a
-  file that isn't there, because CloudFront isn't allowed to list the bucket.
+
+After it's created, check or set these on the distribution:
+
+- **Behaviors** → the default behavior → Edit: **Viewer protocol policy** Redirect HTTP to HTTPS,
+  **Cache policy** CachingOptimized, **Response headers policy** SecurityHeadersPolicy.
+- **General** → Settings → Edit: **Default root object** `index.html`.
+- **Error pages:** a custom error response for **403** and one for **404**. Each responds with
+  `/404.html` and HTTP code **404**. S3 answers 403, not 404, for a file that isn't there, because
+  CloudFront isn't allowed to list the bucket.
 
 Note the distribution's ID and its address (`d….cloudfront.net`).
 
