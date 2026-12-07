@@ -1,7 +1,8 @@
 # Checks every pull request (Dependabot's included) and every push to main:
 # formatting, lint, types, the tests, that version.txt, package.json and
-# CHANGELOG.md agree, that the site builds, and that no placeholder for the
-# owner's words is left in it (CLAUDE.md, "The words on the site").
+# CHANGELOG.md agree, that the site builds and its static export is complete,
+# and that no placeholder for the owner's words is left in it (CLAUDE.md, "The
+# words on the site").
 name: CI
 
 on:
@@ -56,5 +57,7 @@ jobs:
             echo "::error::Placeholders above are waiting for the owner's words (CLAUDE.md, 'The words on the site')." >&2
             exit 1
           fi
-      - name: Build
+      - name: Build (the static export, out/)
         run: pnpm build
+      - name: The export is complete and holds nothing too big to publish
+        run: node scripts/check-export.mjs

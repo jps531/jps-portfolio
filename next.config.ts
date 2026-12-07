@@ -11,6 +11,14 @@ const siteVersion = readFileSync(
 ).trim();
 
 const nextConfig: NextConfig = {
+  // The site is plain files in out/, served from S3 through CloudFront
+  // (docs/DEPLOYMENT.md): nothing runs on a server.
+  output: "export",
+  images: {
+    // Resizing images on request needs a server. The photos in public/ are
+    // stored at the sizes the page draws them at instead.
+    unoptimized: true,
+  },
   env: {
     SITE_VERSION: siteVersion,
   },

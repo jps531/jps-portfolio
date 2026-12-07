@@ -33,7 +33,9 @@ human voice.
 
 ## The site
 
-- It isn't deployed yet. When it is, this section says where, and how a merge reaches it.
+- It isn't deployed yet. It builds as a static export (`out/`), for S3 and CloudFront. When it's live,
+  this section says where, and how a merge reaches it.
+- Everything in `public/` is published. Don't add a file there that shouldn't be public.
 - **Show a mockup in chat before changing anything visitors see**, and wait for a yes.
 - **Accessibility is part of done:** WCAG 2.2 AA. Check light mode, dark mode and a phone-sized
   screen, and use the keyboard alone. Headings in order, a name for every control, alt text for every
