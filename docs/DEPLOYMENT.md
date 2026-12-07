@@ -34,7 +34,14 @@ until step 7.
 
 S3 → Create bucket. Any free name (for example `jeffreypaulsullivan-site`), in any region; note
 the region. Keep **Block all public access** on, and leave static website hosting off: only
-CloudFront reads the bucket.
+CloudFront reads the bucket. The other settings keep their defaults:
+
+- **Bucket Versioning: Disable.** Git holds every version of the site, and going back is a deploy
+  of an earlier commit; versioning would only keep files each deploy replaces.
+- **Default encryption: SSE-S3** (Amazon S3 managed keys), which CloudFront reads with no extra
+  setup. SSE-KMS would also need the distribution let into the KMS key. (Bucket Key only applies
+  to SSE-KMS.)
+- **Tags:** none needed.
 
 ### 2. The certificate
 
