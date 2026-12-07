@@ -64,10 +64,13 @@ export const PassionCard = ({
           />
         )}
         <div className="flex flex-row justify-center h-fit w-full text-center gap-4 p-4">
-          <div className="flex flex-col items-center justify-center text-center">
+          <div
+            className="flex flex-col items-center justify-center text-center"
+            aria-hidden="true"
+          >
             {icon}
           </div>
-          <span className="text-2xl font-extrabold normal-case">{title}</span>
+          <h3 className="text-2xl font-extrabold normal-case">{title}</h3>
         </div>
       </div>
       <div className="flex flex-col justify-center h-fit w-full p-2 px-4">

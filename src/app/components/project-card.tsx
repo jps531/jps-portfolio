@@ -89,10 +89,10 @@ export const ProjectCard = ({
           />
         </div>
         <div className="flex flex-col justify-center h-fit w-full text-center">
-          <span className="text-2xl font-extrabold px-10">{name}</span>
+          <h3 className="text-2xl font-extrabold px-10">{name}</h3>
           {dateRange && (
             <span className="text-sm font-s flex flex-row gap-1 text-center items-center justify-center w-full">
-              <FaCalendarAlt className="h-3 w-3" />
+              <FaCalendarAlt className="h-3 w-3" aria-hidden="true" />
               {dateRange}
             </span>
           )}

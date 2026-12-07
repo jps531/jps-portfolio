@@ -36,7 +36,10 @@ export const SkillBadge = ({
             badgeClass
           )}
         >
-          <div className="flex flex-col text-center items-center justify-center align-middle">
+          <div
+            className="flex flex-col text-center items-center justify-center align-middle"
+            aria-hidden="true"
+          >
             {icon}
           </div>
           <span className="font-bold text-lg flex flex-col text-center items-center justify-center align-middle">

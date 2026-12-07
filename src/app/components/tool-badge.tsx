@@ -32,7 +32,9 @@ export const ToolBadge = ({
         badgeClass
       )}
     >
-      {icon}
+      <span aria-hidden="true" className="contents">
+        {icon}
+      </span>
       <span className="font-bold text-lg flex flex-col text-center items-center justify-center align-middle">
         {title}
       </span>

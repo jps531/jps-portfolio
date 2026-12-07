@@ -71,14 +71,14 @@ export default function Home() {
    */
   const appTitle: JSX.Element = (
     <div className="w-fit p-4 h-fit z-20 flex flex-col items-center justify-center bg-jps-cream dark:bg-black">
-      <div className="flex flex-col md:flex-row items-center justify-center md:gap-4">
+      <h1 className="flex flex-col md:flex-row items-center justify-center md:gap-4">
         <span className="text-jps-green dark:text-jps-cream font-extrabold text-4xl md:text-6xl uppercase">
           {appInfo.firstName}
-        </span>
+        </span>{" "}
         <span className="text-jps-green dark:text-jps-cream font-extrabold -mt-2 md:mt-0 text-xl md:text-6xl uppercase">
           {appInfo.lastName}
         </span>
-      </div>
+      </h1>
       <span className="text-jps-blue font-extrabold text-[10px] md:text-lg uppercase hidden md:block">
         {appInfo.subtitles.join(" | ")}
       </span>
@@ -89,7 +89,7 @@ export default function Home() {
    * The App Header.
    */
   const appHeader: JSX.Element = (
-    <div
+    <header
       style={{
         height: `${headerHeight}px`,
         transition: "0.4s",
@@ -108,7 +108,7 @@ export default function Home() {
       <div className="absolute top-4 right-4">
         <DarkModeSelector />
       </div>
-    </div>
+    </header>
   );
 
   /**
@@ -116,9 +116,9 @@ export default function Home() {
    */
   const appIntro: JSX.Element = (
     <div className="w-full h-fit flex flex-col text-center" id="intro">
-      <span className="text-black dark:text-jps-cream font-semibold italic text-base text-left px-10 py-0 md:p-10 z-0">
+      <p className="text-black dark:text-jps-cream font-semibold italic text-base text-left px-10 py-0 md:p-10 z-0">
         {appInfo.intro}
-      </span>
+      </p>
     </div>
   );
 
@@ -279,24 +279,26 @@ export default function Home() {
    * The App Footer.
    */
   const appFooter: JSX.Element = (
-    <div className="md:hidden sticky bottom-0 w-full p-4 h-fit z-20 flex flex-col items-center justify-center bg-jps-cream dark:bg-black">
+    <aside className="md:hidden sticky bottom-0 w-full p-4 h-fit z-20 flex flex-col items-center justify-center bg-jps-cream dark:bg-black">
       <span className="text-jps-blue font-extrabold text-xs uppercase">
         {appInfo.subtitles.join(" | ")}
       </span>
-    </div>
+    </aside>
   );
 
   /** RETURN */
 
   return (
     <div className="flex w-full font-montserrat bg-jps-cream dark:bg-black items-center justify-items-center min-h-screen">
-      <main className="flex flex-col row-start-2 items-center w-full h-full">
+      <div className="flex flex-col row-start-2 items-center w-full h-full">
         {appHeader}
-        {appIntro}
-        {appSections}
+        <main className="flex flex-col items-center w-full">
+          {appIntro}
+          {appSections}
+        </main>
         {versionFooter}
         {appFooter}
-      </main>
+      </div>
     </div>
   );
 }
