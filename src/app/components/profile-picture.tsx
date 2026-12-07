@@ -17,7 +17,7 @@ export const ProfilePicture = ({
 }: ProfilePictureProps) => {
   return (
     <Image
-      src="/jps-headshot-circle.png"
+      src="/jps-headshot-circle.webp"
       alt="A headshot photo of Paul Sullivan"
       width={size}
       height={size}
