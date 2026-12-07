@@ -1,5 +1,66 @@
-# JPS Portfolio
+# jps-portfolio
 
-This a 2025 Portfolio website for Lead Software Engineer Paul Sullivan.
+The personal portfolio website of Paul Sullivan, a lead software engineer: experience, education,
+projects, tools, principles and passions on a single page. It isn't deployed yet.
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## How it's built
+
+- **Next.js 15 (App Router) and React 19**, written in TypeScript. The whole site is one page,
+  `src/app/page.tsx`, pre-rendered at build time.
+- **Tailwind CSS 3** for styling, with the site's colours in `tailwind.config.ts`, and
+  [shadcn/ui](https://ui.shadcn.com) components (built on Radix UI) for the dropdown and popovers.
+- **Light and dark mode**, following the visitor's system setting unless they choose one.
+- **The words** come from the Markdown files in `public/` and from `src/app/config/`. Every word on
+  the site is written by the owner, not by an AI agent ([CLAUDE.md](CLAUDE.md), "The words on the
+  site").
+
+## Quick start
+
+Install [Node.js](https://nodejs.org) 22. pnpm's version is pinned in `package.json`, and Corepack,
+which comes with Node, installs it:
+
+```
+corepack enable
+pnpm install
+pnpm dev
+```
+
+Then open `http://localhost:3000`. The page reloads as you edit.
+
+## Working on the code
+
+```
+pnpm prettier-check
+pnpm lint
+pnpm typecheck
+pnpm build
+```
+
+These are the checks CI runs on every pull request (`.github/workflows/ci.yml`), plus one more that
+fails while any `TODO(owner)` placeholder is left. A PR should be green before it's merged.
+`pnpm prettier-write` fixes formatting, and `pnpm build && pnpm start` serves the production build
+at `http://localhost:3000`.
+
+[CONTRIBUTING.md](CONTRIBUTING.md) has the rules (above all: everything a visitor reads is true and
+is the owner's own words), what must change together, and the tools. [CLAUDE.md](CLAUDE.md) adds
+the rules AI agents follow.
+
+## What's in the repository
+
+| Path                           | What it is                                                                                                                                                                    |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/app/page.tsx`             | The page: its header, sections and their order                                                                                                                                |
+| `src/app/layout.tsx`           | The HTML shell: font, page title and description                                                                                                                              |
+| `src/app/components/`          | The site's components: cards for experience, education, projects and passions; tool and skill badges; the profile picture, header stripes, section wrapper and dark-mode menu |
+| `src/app/config/`              | What fills the page: names, dates, links and colours, plus the tool, skill and passion lists                                                                                  |
+| `src/components/ui/`           | shadcn/ui components (dropdown menu, popover, select)                                                                                                                         |
+| `public/`                      | Images, the résumé PDF, and the Markdown each card's text is loaded from                                                                                                      |
+| `.github/`                     | CI (`workflows/ci.yml`) and Dependabot (`dependabot.yml`)                                                                                                                     |
+| `CONTRIBUTING.md`, `CLAUDE.md` | The rules for changing anything here                                                                                                                                          |
+
+## Dependencies
+
+Dependabot proposes updates once a month, bundled into one PR for npm packages and one for GitHub
+Actions, and security fixes as soon as an advisory is published (once "Dependabot security updates"
+is turned on under Settings → Code security). It stays inside the version ranges
+in `package.json`. A major upgrade is made by hand, with CI to back it.
