@@ -33,6 +33,8 @@ Then open `http://localhost:3000`. The page reloads as you edit.
 pnpm prettier-check
 pnpm lint
 pnpm typecheck
+pnpm test
+node scripts/release.mjs check
 pnpm build
 ```
 
@@ -45,6 +47,12 @@ at `http://localhost:3000`.
 is the owner's own words), what must change together, and the tools. [CLAUDE.md](CLAUDE.md) adds
 the rules AI agents follow.
 
+## Versions and releases
+
+The site's version is in `version.txt` and shown in the page's footer. A PR that changes what
+visitors see raises it and adds an entry to [CHANGELOG.md](CHANGELOG.md); once it merges and CI
+passes, a GitHub release is published for it ([CONTRIBUTING.md, Releases](CONTRIBUTING.md#releases)).
+
 ## What's in the repository
 
 | Path                           | What it is                                                                                                                                                                    |
@@ -56,6 +64,7 @@ the rules AI agents follow.
 | `src/components/ui/`           | shadcn/ui components (dropdown menu, popover, select)                                                                                                                         |
 | `public/`                      | Images, the résumé PDF, and the Markdown each card's text is loaded from                                                                                                      |
 | `.github/`                     | CI (`workflows/ci.yml`) and Dependabot (`dependabot.yml`)                                                                                                                     |
+| `scripts/`                     | `release.mjs`, which reads the version and CHANGELOG for CI and releases, and its tests                                                                                       |
 | `CONTRIBUTING.md`, `CLAUDE.md` | The rules for changing anything here                                                                                                                                          |
 
 ## Dependencies

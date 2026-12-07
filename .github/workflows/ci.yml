@@ -1,6 +1,7 @@
 # Checks every pull request (Dependabot's included) and every push to main:
-# formatting, lint, types, that the site builds, and that no placeholder for
-# the owner's words is left in it (CLAUDE.md, "The words on the site").
+# formatting, lint, types, the tests, that version.txt, package.json and
+# CHANGELOG.md agree, that the site builds, and that no placeholder for the
+# owner's words is left in it (CLAUDE.md, "The words on the site").
 name: CI
 
 on:
@@ -45,6 +46,10 @@ jobs:
         run: pnpm lint
       - name: Types
         run: pnpm typecheck
+      - name: Tests
+        run: pnpm test
+      - name: Version stated the same everywhere
+        run: node scripts/release.mjs check
       - name: No placeholder left for the owner's words
         run: |
           if grep -rn --exclude-dir=node_modules "TODO(owner)" src public; then

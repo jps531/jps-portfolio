@@ -18,14 +18,16 @@ says something untrue, or that reads as if someone else wrote it, is a bug whate
   gets its own PR.
 - **Show a mockup before changing anything visitors see** (a screenshot or a sketch in the PR or in
   chat), and wait for a yes.
-- **CI must be green** before merging (`.github/workflows/ci.yml`): formatting, lint, types, no
-  placeholder left for the owner's words, and the production build. Run the same locally first:
+- **CI must be green** before merging (`.github/workflows/ci.yml`): formatting, lint, types, the
+  tests, the version check, no placeholder left for the owner's words, and the production build. Run the same locally first:
 
   ```
   pnpm install --frozen-lockfile
   pnpm prettier-check
   pnpm lint
   pnpm typecheck
+  pnpm test
+  node scripts/release.mjs check
   pnpm build
   ```
 
@@ -48,12 +50,25 @@ pnpm build && pnpm start  # the production build, served locally
 
 ## Things that must change together
 
-| When you change…                                                               | …also change                                                                                           |
-| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
-| A dependency                                                                   | `package.json` and `pnpm-lock.yaml`, through `pnpm add` or `pnpm install`.                             |
-| A colour a visitor reads text on (`tailwind.config.ts`, a badge or card class) | Check its contrast against WCAG 2.2 AA (4.5:1 for normal text, 3:1 for large), in light and dark mode. |
-| A section of the page (`src/app/page.tsx`)                                     | Anything that links to it by its `id`.                                                                 |
-| A command or check                                                             | This file's commands, and `.github/workflows/ci.yml`.                                                  |
+| When you change…                                                               | …also change                                                                                                                                                              |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A dependency                                                                   | `package.json` and `pnpm-lock.yaml`, through `pnpm add` or `pnpm install`.                                                                                                |
+| A colour a visitor reads text on (`tailwind.config.ts`, a badge or card class) | Check its contrast against WCAG 2.2 AA (4.5:1 for normal text, 3:1 for large), in light and dark mode.                                                                    |
+| A section of the page (`src/app/page.tsx`)                                     | Anything that links to it by its `id`.                                                                                                                                    |
+| What visitors see                                                              | `version.txt`, `package.json`'s `version` and a CHANGELOG.md entry, in the same PR ([Releases](#releases)). `node scripts/release.mjs check` fails until the three agree. |
+| `scripts/release.mjs`                                                          | Its tests in `scripts/release.test.mjs`.                                                                                                                                  |
+| A command or check                                                             | This file's commands, and `.github/workflows/ci.yml`.                                                                                                                     |
+
+## Releases
+
+The site's version (`version.txt`, shown in the footer) is MAJOR.MINOR.PATCH: MAJOR for a change in
+what the site is (a redesign), MINOR for something new or changed that visitors see, PATCH for a fix.
+
+A PR that changes what visitors see raises it, with its CHANGELOG.md entry, in that same PR; a PR that
+changes only docs, tests, tooling or dependencies doesn't. Once it merges and CI passes on `main`, the
+Release workflow (`.github/workflows/release.yml`, `scripts/release.mjs`) tags the merge commit
+`vX.Y.Z` and publishes a GitHub release with the CHANGELOG entry as its notes; a merge that doesn't
+raise the version releases nothing.
 
 ## Branches
 
