@@ -77,3 +77,8 @@ Dependabot proposes updates once a month, bundled into one PR for npm packages a
 Actions, and security fixes as soon as an advisory is published (once "Dependabot security updates"
 is turned on under Settings → Code security). It stays inside the version ranges
 in `package.json`. A major upgrade is made by hand, with CI to back it.
+
+`package.json`'s `pnpm.overrides` raises two packages that other packages pin to versions with
+known vulnerabilities: `postcss` inside `next`, and `postcss-selector-parser` inside
+`@tailwindcss/typography`. Remove an override once the package that pinned the old
+version no longer does (`pnpm audit` shows whether anything is still vulnerable).
