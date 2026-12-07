@@ -12,7 +12,7 @@ import {
 import { DoubleStripe } from "./components/double-stripe";
 import { ProfilePicture } from "./components/profile-picture";
 import { DarkModeSelector } from "./components/dark-mode-toggle";
-import { JSX, useState } from "react";
+import { JSX, useEffect, useState } from "react";
 import { ExperienceCard } from "./components/experience-card";
 import { EducationCard } from "./components/education-card";
 import { Section } from "./components/section";
@@ -43,27 +43,26 @@ export default function Home() {
    */
   const [headerCollapsed, setHeaderCollapsed] = useState<boolean>(false);
 
-  /** FUNCTIONS */
-
   /**
-   * Sets a watch on the page scroll event.
+   * Collapses the header once the page scrolls down and expands it again at the top.
+   *
+   * The listener is added in an effect because `window` doesn't exist while the
+   * page is pre-rendered on the server.
    */
-  window.onscroll = function () {
-    handleScroll();
-  };
+  useEffect(() => {
+    const handleScroll = () => {
+      if (!headerCollapsed && document.documentElement.scrollTop > 110) {
+        setHeaderHeight(144);
+        setHeaderCollapsed(true);
+      } else if (headerCollapsed && document.documentElement.scrollTop < 5) {
+        setHeaderHeight(288);
+        setHeaderCollapsed(false);
+      }
+    };
 
-  /**
-   * Handles a scroll event.
-   */
-  const handleScroll = () => {
-    if (!headerCollapsed && document.documentElement.scrollTop > 110) {
-      setHeaderHeight(144);
-      setHeaderCollapsed(true);
-    } else if (headerCollapsed && document.documentElement.scrollTop < 5) {
-      setHeaderHeight(288);
-      setHeaderCollapsed(false);
-    }
-  };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [headerCollapsed]);
 
   /** COMPONENTS */
 

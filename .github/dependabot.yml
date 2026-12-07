@@ -1,0 +1,32 @@
+# Dependabot: monthly and bundled, one PR for npm packages and one for GitHub
+# Actions. Security fixes arrive as soon as an advisory is published (turn on
+# "Dependabot security updates" in Settings -> Code security), also bundled.
+#
+# Package updates are lockfile-only: Dependabot stays inside the ranges in
+# package.json and never rewrites them. A major upgrade (Next.js, Tailwind,
+# ESLint) is a change a person makes, with the checks to back it.
+# Every PR runs CI; merge only when it's green.
+version: 2
+
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    versioning-strategy: "lockfile-only"
+    open-pull-requests-limit: 3
+    groups:
+      npm-packages:
+        applies-to: version-updates
+        patterns: ["*"]
+      npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    groups:
+      actions:
+        patterns: ["*"]
