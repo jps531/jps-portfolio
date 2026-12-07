@@ -1,8 +1,9 @@
 # jps-portfolio
 
 The personal portfolio website of Paul Sullivan, a lead software engineer: experience, education,
-projects, tools, principles and passions on a single page. It isn't live yet: each merge to `main`
-deploys to S3 and CloudFront once the AWS setup in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) is done.
+projects, tools, principles and passions on a single page. It's live at
+[jeffreypaulsullivan.com](https://jeffreypaulsullivan.com), and each merge to `main` deploys there
+once CI passes ([docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)).
 
 ## How it's built
 
