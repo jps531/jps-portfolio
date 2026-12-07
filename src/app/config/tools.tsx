@@ -12,7 +12,11 @@ import {
 import { GoCopilot } from "react-icons/go";
 import { GrGraphQl } from "react-icons/gr";
 import { IoLogoGithub } from "react-icons/io5";
-import { PiFigmaLogoDuotone, PiGitlabLogoDuotone } from "react-icons/pi";
+import {
+  PiFigmaLogoDuotone,
+  PiGitlabLogoDuotone,
+  PiPenNibDuotone,
+} from "react-icons/pi";
 import {
   RiJavascriptFill,
   RiNextjsFill,
@@ -30,10 +34,8 @@ import {
   SiKeycloak,
   SiPosthog,
   SiDbeaver,
-  SiAdobephotoshop,
-  SiAffinitydesigner,
 } from "react-icons/si";
-import { TbApiApp } from "react-icons/tb";
+import { TbApiApp, TbBrandAdobePhotoshop } from "react-icons/tb";
 import { VscVscodeInsiders } from "react-icons/vsc";
 import { ToolBadge } from "../components/tool-badge";
 
@@ -225,13 +227,13 @@ export const tools: JSX.Element = (
     <ToolBadge
       title="Adobe Photoshop"
       link="https://www.adobe.com/products/photoshop.html"
-      icon={<SiAdobephotoshop className="h-8 w-8 text-white" />}
+      icon={<TbBrandAdobePhotoshop className="h-8 w-8 text-white" />}
       badgeClass="!bg-gradient-to-r !from-blue-900 !to-blue-800"
     />
     <ToolBadge
       title="Affinity Designer"
       link="https://affinity.serif.com/en-us/designer/"
-      icon={<SiAffinitydesigner className="h-8 w-8 text-white" />}
+      icon={<PiPenNibDuotone className="h-8 w-8 text-white" />}
       badgeClass="!bg-gradient-to-r !from-blue-700 !to-blue-600"
     />
   </>
