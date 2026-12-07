@@ -1,7 +1,8 @@
 # jps-portfolio
 
 The personal portfolio website of Paul Sullivan, a lead software engineer: experience, education,
-projects, tools, principles and passions on a single page. It isn't deployed yet.
+projects, tools, principles and passions on a single page. It isn't live yet: each merge to `main`
+deploys to S3 and CloudFront once the AWS setup in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) is done.
 
 ## How it's built
 
@@ -64,8 +65,9 @@ passes, a GitHub release is published for it ([CONTRIBUTING.md, Releases](CONTRI
 | `src/app/config/`              | What fills the page: names, dates, links and colours, plus the tool, skill and passion lists                                                                                  |
 | `src/components/ui/`           | shadcn/ui components (dropdown menu, popover, select)                                                                                                                         |
 | `public/`                      | Images, the résumé PDF, and the Markdown each card's text is loaded from. Everything here is published                                                                        |
-| `.github/`                     | CI (`workflows/ci.yml`) and Dependabot (`dependabot.yml`)                                                                                                                     |
+| `.github/`                     | CI, deploys and releases (`workflows/`), and Dependabot (`dependabot.yml`)                                                                                                    |
 | `scripts/`                     | `release.mjs`, which reads the version and CHANGELOG for CI and releases; `check-export.mjs`, which checks the export; and their tests                                        |
+| `docs/DEPLOYMENT.md`           | How the site is deployed, and the one-time AWS setup                                                                                                                          |
 | `CONTRIBUTING.md`, `CLAUDE.md` | The rules for changing anything here                                                                                                                                          |
 
 ## Dependencies
