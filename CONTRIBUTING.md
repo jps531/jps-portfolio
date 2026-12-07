@@ -19,7 +19,8 @@ says something untrue, or that reads as if someone else wrote it, is a bug whate
 - **Show a mockup before changing anything visitors see** (a screenshot or a sketch in the PR or in
   chat), and wait for a yes.
 - **CI must be green** before merging (`.github/workflows/ci.yml`): formatting, lint, types, the
-  tests, the version check, no placeholder left for the owner's words, and the production build. Run the same locally first:
+  tests, the version check, no placeholder left for the owner's words, the production build, and
+  the export check. Run the same locally first:
 
   ```
   pnpm install --frozen-lockfile
@@ -29,20 +30,21 @@ says something untrue, or that reads as if someone else wrote it, is a bug whate
   pnpm test
   node scripts/release.mjs check
   pnpm build
+  node scripts/check-export.mjs
   ```
 
 - Commit messages say why, not only what.
 
 ## Tools
 
-Node 22 and [pnpm](https://pnpm.io) (the version is pinned in `package.json`'s `packageManager`;
-`corepack enable` picks it up). [Prettier](https://prettier.io) formats, ESLint lints, and
+Node 22, [pnpm](https://pnpm.io) (the version is pinned in `package.json`'s `packageManager`;
+`corepack enable` picks it up), and Python 3 for `pnpm start`, which serves `out/` as plain files. [Prettier](https://prettier.io) formats, ESLint lints, and
 TypeScript checks types.
 
 ```
 pnpm dev                # local site with hot reload, http://localhost:3000
 pnpm prettier-write     # format everything
-pnpm build && pnpm start  # the production build, served locally
+pnpm build && pnpm start  # the static export (out/), served locally the way S3 serves it
 ```
 
 **Dependencies.** Add one with `pnpm add NAME` (or `pnpm add -D NAME` for a tool), which updates
@@ -50,14 +52,16 @@ pnpm build && pnpm start  # the production build, served locally
 
 ## Things that must change together
 
-| When you change…                                                               | …also change                                                                                                                                                              |
-| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A dependency                                                                   | `package.json` and `pnpm-lock.yaml`, through `pnpm add` or `pnpm install`.                                                                                                |
-| A colour a visitor reads text on (`tailwind.config.ts`, a badge or card class) | Check its contrast against WCAG 2.2 AA (4.5:1 for normal text, 3:1 for large), in light and dark mode.                                                                    |
-| A section of the page (`src/app/page.tsx`)                                     | Anything that links to it by its `id`.                                                                                                                                    |
-| What visitors see                                                              | `version.txt`, `package.json`'s `version` and a CHANGELOG.md entry, in the same PR ([Releases](#releases)). `node scripts/release.mjs check` fails until the three agree. |
-| `scripts/release.mjs`                                                          | Its tests in `scripts/release.test.mjs`.                                                                                                                                  |
-| A command or check                                                             | This file's commands, and `.github/workflows/ci.yml`.                                                                                                                     |
+| When you change…                                                               | …also change                                                                                                                                                                                        |
+| ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A dependency                                                                   | `package.json` and `pnpm-lock.yaml`, through `pnpm add` or `pnpm install`.                                                                                                                          |
+| A colour a visitor reads text on (`tailwind.config.ts`, a badge or card class) | Check its contrast against WCAG 2.2 AA (4.5:1 for normal text, 3:1 for large), in light and dark mode.                                                                                              |
+| A section of the page (`src/app/page.tsx`)                                     | Anything that links to it by its `id`.                                                                                                                                                              |
+| What visitors see                                                              | `version.txt`, `package.json`'s `version` and a CHANGELOG.md entry, in the same PR ([Releases](#releases)). `node scripts/release.mjs check` fails until the three agree.                           |
+| `scripts/release.mjs`                                                          | Its tests in `scripts/release.test.mjs`.                                                                                                                                                            |
+| Anything in `public/`                                                          | It's published as it is, at the site's root. Keep photos at the size the page draws them at (the export check fails on any file over 1 MiB), and don't put anything there that shouldn't be public. |
+| `scripts/check-export.mjs`                                                     | Its tests in `scripts/check-export.test.mjs`.                                                                                                                                                       |
+| A command or check                                                             | This file's commands, and `.github/workflows/ci.yml`.                                                                                                                                               |
 
 ## Releases
 
