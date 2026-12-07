@@ -89,6 +89,17 @@ test("showsVersion refuses another version, or the version outside a footer", ()
   );
 });
 
+test("showsVersion doesn't count a version that's only in a comment or an attribute", () => {
+  assert.equal(
+    showsVersion("<footer><!-- v0.2.0 --></footer>", "0.2.0"),
+    false
+  );
+  assert.equal(
+    showsVersion('<footer><span title="v0.2.0"></span></footer>', "0.2.0"),
+    false
+  );
+});
+
 test("problems is empty for a complete export", () => {
   assert.deepEqual(problems(exportOf(GOOD_FILES), "0.2.0"), []);
 });

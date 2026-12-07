@@ -82,7 +82,9 @@ export function resolves(path, files) {
 
 /**
  * Whether `html` shows `version` as "v" + the version in a <footer>. React may put an empty
- * comment between the two ("v<!-- -->0.2.0"), so comments are removed first.
+ * comment between the two ("v<!-- -->0.2.0"), and the version may sit in a <span>, so the
+ * footer's text is read as the pieces between its tags, joined. Nothing is sanitized here:
+ * the text is only searched, never written anywhere.
  *
  * @param {string} html
  * @param {string} version
@@ -91,8 +93,8 @@ export function showsVersion(html, version) {
   const footers = [...html.matchAll(/<footer\b[^>]*>([\s\S]*?)<\/footer>/g)];
   return footers.some(([, inner]) =>
     inner
-      .replace(/<!--[\s\S]*?-->/g, "")
-      .replace(/<[^>]+>/g, "")
+      .split(/<[^>]*>/)
+      .join("")
       .includes(`v${version}`)
   );
 }
