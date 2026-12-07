@@ -102,11 +102,14 @@ export const ExperienceCard = ({
         <div key={s.title}>
           <div className="text-black dark:text-jps-cream flex flex-col normal-case">
             <div className="flex flex-col md:flex-row">
-              <div className="uppercase italic text-lg font-bold w-full text-center md:text-left">
+              <h4 className="uppercase italic text-lg font-bold w-full text-center md:text-left">
                 {s.title}
-              </div>
+              </h4>
               <span className="text-sm font-s flex flex-row gap-1 text-center md:text-right items-center justify-center md:justify-end w-full md:w-fit min-w-48 uppercase">
-                <FaCalendarAlt className="h-3 w-3 text-jps-green dark:text-jps-cream" />
+                <FaCalendarAlt
+                  className="h-3 w-3 text-jps-green dark:text-jps-cream"
+                  aria-hidden="true"
+                />
                 <span className="text-jps-blue">{s.dateRange}</span>
               </span>
             </div>
@@ -158,13 +161,13 @@ export const ExperienceCard = ({
           />
         </div>
         <div className="flex flex-col justify-center h-fit w-full text-center">
-          <span className="text-2xl font-extrabold">{name}</span>
+          <h3 className="text-2xl font-extrabold">{name}</h3>
           <span className="text-sm font-s flex flex-row gap-1 text-center items-center justify-center w-full">
-            <FaCalendarAlt className="h-3 w-3" />
+            <FaCalendarAlt className="h-3 w-3" aria-hidden="true" />
             {dateRange}
           </span>
           <span className="text-sm font-s flex flex-row gap-1 text-center items-center justify-center w-full">
-            <FaLocationDot className="h-3 w-3" />
+            <FaLocationDot className="h-3 w-3" aria-hidden="true" />
             {location}
           </span>
         </div>
