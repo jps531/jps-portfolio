@@ -161,8 +161,9 @@ jobs:
         run: |
           version=$(cat version.txt)
           for attempt in 1 2 3 4 5; do
-            if curl --silent --fail --compressed "$URL/" > live.html &&
-              node --input-type=module -e '
+            # The HTTP status, or 000 when there was no answer at all.
+            status=$(curl --silent --compressed --output live.html --write-out "%{http_code}" "$URL/") || true
+            if [ "$status" = 200 ] && node --input-type=module -e '
                 import { readFileSync } from "node:fs";
                 import { showsVersion } from "./scripts/check-export.mjs";
                 process.exit(showsVersion(readFileSync("live.html", "utf8"), process.argv[1]) ? 0 : 1);
@@ -170,8 +171,14 @@ jobs:
               echo "$URL shows v$version"
               exit 0
             fi
-            echo "$URL doesn't show v$version yet (attempt $attempt of 5)" >&2
+            if [ "$status" = 200 ]; then
+              echo "$URL answers 200 but doesn't show v$version yet (attempt $attempt of 5)" >&2
+            else
+              echo "$URL answers HTTP $status (attempt $attempt of 5)" >&2
+            fi
             sleep 15
           done
-          echo "::error::$URL doesn't show v$version after the deploy." >&2
+          echo "::error::$URL doesn't show v$version after the deploy (last answer: HTTP $status)." \
+            "A 403 or 404 for the home page usually means the distribution has no default root object" \
+            "(index.html) or can't read the bucket: see docs/DEPLOYMENT.md, step 3." >&2
           exit 1
