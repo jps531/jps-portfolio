@@ -48,6 +48,10 @@ human voice.
   force-push.
 - In the description, flag the wording to check, list any `TODO(owner)` placeholders, and state
   nothing you haven't verified.
+- A PR that changes what visitors see raises the version and adds its CHANGELOG.md entry
+  ([CONTRIBUTING.md, Releases](CONTRIBUTING.md#releases)). Say in the description which part of the
+  version it raises and why. The CHANGELOG is read on GitHub, not on the site, so you may write its
+  entries; the owner reviews them in the PR.
 
 ## Personal details
 

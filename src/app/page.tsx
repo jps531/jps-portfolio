@@ -267,6 +267,15 @@ export default function Home() {
   );
 
   /**
+   * The site's version (version.txt), at the end of the page.
+   */
+  const versionFooter: JSX.Element = (
+    <footer className="w-full p-6 pb-24 md:pb-6 text-center text-xs font-semibold text-black/70 dark:text-jps-cream/80">
+      v{process.env.SITE_VERSION}
+    </footer>
+  );
+
+  /**
    * The App Footer.
    */
   const appFooter: JSX.Element = (
@@ -285,6 +294,7 @@ export default function Home() {
         {appHeader}
         {appIntro}
         {appSections}
+        {versionFooter}
         {appFooter}
       </main>
     </div>
