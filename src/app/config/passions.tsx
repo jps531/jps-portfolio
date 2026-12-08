@@ -22,28 +22,28 @@ export const passions: JSX.Element = (
       icon={<BsMusicNote className="w-6 h-6" />}
       content=""
       contentPath="music.md"
-      sideBarClass="!bg-gradient-to-r !from-rose-500 !via-sky-500 !to-emerald-500 !text-white"
+      sideBarClass="!bg-gradient-to-r !from-rose-500 !via-sky-500 !to-emerald-500 !text-black"
     />
     <PassionCard
       title="Technology & Design!"
       icon={<MdDesignServices className="w-6 h-6" />}
       content=""
       contentPath="technology.md"
-      sideBarClass="!bg-gradient-to-r !from-rose-500 !to-orange-500 !text-white"
+      sideBarClass="!bg-gradient-to-r !from-rose-500 !to-orange-500 !text-black"
     />
     <PassionCard
       title="Disability Rights!"
       icon={<FaRibbon className="w-6 h-6" />}
       content=""
       contentPath="disability-rights.md"
-      sideBarClass="!bg-gradient-to-r !from-sky-500 !via-emerald-500 !to-amber-500 !text-white"
+      sideBarClass="!bg-gradient-to-r !from-sky-500 !via-emerald-500 !to-amber-500 !text-black"
     />
     <PassionCard
       title="Mental Health!"
       icon={<RiMentalHealthFill className="w-6 h-6" />}
       content=""
       contentPath="mental-health.md"
-      sideBarClass="!bg-emerald-500 !text-white"
+      sideBarClass="!bg-emerald-500 !text-black"
     />
   </>
 );

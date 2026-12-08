@@ -39,7 +39,7 @@ export const camgianExperience: ExperienceCardProps = {
   logoAlt: "Camgian Logo",
   link: "https://camgian.com",
   linkTitle: "camgian.com",
-  sideBarClass: "bg-camgian-green text-white",
+  sideBarClass: "bg-camgian-forest text-white",
   sections: [
     {
       title: "Lead Software Engineer",
@@ -121,7 +121,7 @@ export const taylorsvilleEducation: EducationCardProps = {
   logoAlt: "Taylorsville High School Logo",
   link: "https://sites.google.com/smithcountyschools.net/tac/home",
   linkTitle: "smithcountyschools.net/tac",
-  sideBarClass: "bg-taylorsville-gold !text-taylorsville-green",
+  sideBarClass: "bg-taylorsville-gold !text-black",
   notes: [
     "2016 National Merit Finalist",
     "2016 THS STAR Student",
@@ -158,7 +158,7 @@ export const portfolioWebsiteProject: ProjectCardProps = {
   logoAlt: "Paul Sullivan Portfolio Logo",
   link: "https://github.com/jps531/jps-portfolio",
   linkTitle: "This Website on GitHub",
-  sideBarClass: "bg-jps-blue !text-jps-cream",
+  sideBarClass: "bg-jps-blue-dark !text-jps-cream",
   iconClass: "!border-jps-cream !bg-jps-cream",
   content: "",
   contentPath: "portfolio-website.md",
