@@ -93,8 +93,14 @@ export const DarkModeSelector = () => {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="text-jps-green dark:text-jps-cream h-6 w-10 rounded-xl font-montserrat">
-        <div className="flex items-center justify-center h-full w-full">
+      <DropdownMenuTrigger
+        aria-label="Theme Toggle"
+        className="text-jps-green dark:text-jps-cream h-6 w-10 rounded-xl font-montserrat"
+      >
+        <div
+          className="flex items-center justify-center h-full w-full"
+          aria-hidden="true"
+        >
           <CgDarkMode />
         </div>
       </DropdownMenuTrigger>

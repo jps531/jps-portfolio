@@ -71,11 +71,12 @@ const VIEWS = [
  * fixed.
  */
 const WAITING = [
-  {
-    rule: "button-name",
-    why: "the dark-mode menu's button needs a name in the owner's words",
-    where: "header button[aria-haspopup='menu']",
-  },
+  // For example:
+  // {
+  //   rule: "button-name",
+  //   why: "the dark-mode menu's button needs a name in the owner's words",
+  //   where: "header button[aria-haspopup='menu']",
+  // },
 ];
 
 const server = await serve();
