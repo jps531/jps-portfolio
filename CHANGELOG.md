@@ -4,12 +4,18 @@ What changed in each version of the site. The version live on the site is in its
 MAJOR.MINOR.PATCH: MAJOR for a change in what the site is (a redesign), MINOR for something new or
 changed that visitors see, PATCH for a fix ([CONTRIBUTING.md](CONTRIBUTING.md#releases)).
 
-## 0.3.8
+## 0.3.9
 
 - **No more flash when switching between light and dark.** The header and the border around the
   photo used to fade to the new colour while the box behind the name switched at once, so for a
   moment the name sat in a block of the other colour. Every colour now switches together. The
   header still shrinks smoothly on scroll.
+
+## 0.3.8
+
+- **A chosen Light or Dark theme now stays put.** Before, if the device switched between light and
+  dark while the page was open, the page followed it even after the visitor had picked Light or
+  Dark in the theme switcher. Now only "Use System Setting" follows the device.
 
 ## 0.3.7
 
