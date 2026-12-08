@@ -9,6 +9,13 @@ changed that visitors see, PATCH for a fix ([CONTRIBUTING.md](CONTRIBUTING.md#re
 - **Hovering a tool or soft-skill badge shows a ring around it** instead of brightening it, so its
   text keeps its contrast. The ring is black in light mode and cream in dark mode.
 
+## 0.3.1
+
+- **Less movement for visitors who ask for it.** When a device's "reduce motion" setting is on, cards
+  and badges no longer grow on hover, the headshot no longer jumps in, the header changes size at once
+  instead of animating, and the dark-mode menu and soft-skill pop-ups appear without fading or
+  zooming. Nothing changes for anyone else.
+
 ## 0.3.0
 
 - **Easier-to-read colours.** Every piece of text now meets the WCAG AA contrast minimum (4.5:1) in
