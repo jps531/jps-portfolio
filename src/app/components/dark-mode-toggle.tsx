@@ -28,6 +28,18 @@ export const DarkModeSelector = () => {
   const [theme, setTheme] = useState<ThemeOptions>("system");
 
   /**
+   * Toggles the "dark" class on the document element.
+   */
+  const toggleDocumentDarkClass = () => {
+    document.documentElement.classList.toggle(
+      "dark",
+      theme === "dark" ||
+        (theme === "system" &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches)
+    );
+  };
+
+  /**
    * Actions taken when the theme value changes
    */
   useEffect(() => {
@@ -35,6 +47,9 @@ export const DarkModeSelector = () => {
     if (theme === "system") {
       const localTheme = localStorage.theme as ThemeOptions | undefined;
       if (localTheme) {
+        // Kept as it was for the Next.js 16 upgrade; the theme switcher's own fix
+        // reworks this effect.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setTheme(localTheme);
       }
     }
@@ -52,18 +67,6 @@ export const DarkModeSelector = () => {
   }, []);
 
   /** FUNCTIONS */
-
-  /**
-   * Toggles the "dark" class on the document element.
-   */
-  const toggleDocumentDarkClass = () => {
-    document.documentElement.classList.toggle(
-      "dark",
-      theme === "dark" ||
-        (theme === "system" &&
-          window.matchMedia("(prefers-color-scheme: dark)").matches)
-    );
-  };
 
   /**
    * Sets the theme to light.
