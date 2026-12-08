@@ -4,6 +4,7 @@ import { FaCalendarAlt } from "react-icons/fa";
 import { FaLocationDot } from "react-icons/fa6";
 import ReactMarkdown from "react-markdown";
 import rehypeExternalLinks from "rehype-external-links";
+import { externalLinks, NewTabNote } from "./new-tab-note";
 
 /**
  * The Experience Section type.
@@ -117,7 +118,7 @@ export const ExperienceCard = ({
             </div>
             <div className="prose dark:prose-dark text-left prose-a:text-black dark:prose-a:text-jps-cream prose-li:font-medium prose-li:text-sm prose-li:text-black dark:prose-li:text-jps-cream prose-pre:text-black w-full !max-w-full">
               <ReactMarkdown
-                rehypePlugins={[[rehypeExternalLinks, { target: "_blank" }]]}
+                rehypePlugins={[[rehypeExternalLinks, externalLinks]]}
               >
                 {s.content}
               </ReactMarkdown>
@@ -181,6 +182,7 @@ export const ExperienceCard = ({
             className="text-xs font-semibold underline p-2"
           >
             {linkTitle || link}
+            <NewTabNote />
           </a>
         )}
       </div>

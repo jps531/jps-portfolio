@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { FaCalendarAlt } from "react-icons/fa";
 import { FaLocationDot } from "react-icons/fa6";
+import { NewTabNote } from "./new-tab-note";
 
 /**
  * The Education Section type.
@@ -95,6 +96,7 @@ export const EducationCard = ({
             className="text-xs font-semibold underline p-2"
           >
             {linkTitle || link}
+            <NewTabNote />
           </a>
         )}
       </div>

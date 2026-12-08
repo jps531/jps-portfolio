@@ -1,6 +1,7 @@
 import { JSX, useEffect, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import rehypeExternalLinks from "rehype-external-links";
+import { externalLinks } from "./new-tab-note";
 import Image from "next/image";
 
 /**
@@ -75,9 +76,7 @@ export const PassionCard = ({
       </div>
       <div className="flex flex-col justify-center h-fit w-full p-2 px-4">
         <div className="prose dark:prose-dark text-left prose-a:text-black dark:prose-a:text-jps-cream prose-li:font-medium prose-li:text-sm prose-li:text-black dark:prose-li:text-jps-cream prose-pre:text-black w-full !max-w-full">
-          <ReactMarkdown
-            rehypePlugins={[[rehypeExternalLinks, { target: "_blank" }]]}
-          >
+          <ReactMarkdown rehypePlugins={[[rehypeExternalLinks, externalLinks]]}>
             {contentToDisplay}
           </ReactMarkdown>
         </div>
