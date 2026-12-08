@@ -1,36 +1,18 @@
 import Image from "next/image";
-import { JSX, useEffect, useState } from "react";
+import { JSX } from "react";
 import { FaCalendarAlt } from "react-icons/fa";
 import { FaLocationDot } from "react-icons/fa6";
 import ReactMarkdown from "react-markdown";
 import rehypeExternalLinks from "rehype-external-links";
 import { externalLinks, NewTabNote } from "./new-tab-note";
 
-/**
- * The Experience Section type.
- */
-export type ExperienceSection = {
-  title: string;
-  dateRange: string;
-  content: string;
-  contentPath?: string;
-};
+import type { ExperienceContent } from "@/lib/content";
 
 /**
- * The Experience Card component props.
+ * The Experience Card component props: a company from content/experience/, and its colours.
  */
-export type ExperienceCardProps = {
-  name: string;
-  dateRange: string;
-  location: string;
-  headerImage: string;
-  headerAlt: string;
-  logoImage: string;
-  logoAlt: string;
-  link?: string;
-  linkTitle?: string;
+export type ExperienceCardProps = ExperienceContent & {
   sideBarClass?: string;
-  sections?: ExperienceSection[];
 };
 
 /**
@@ -47,49 +29,8 @@ export const ExperienceCard = ({
   link,
   linkTitle,
   sideBarClass = "",
-  sections = [],
+  roles,
 }: ExperienceCardProps) => {
-  /** HOOKS */
-
-  /**
-   * The experience sections to display.
-   */
-  const [sectionsToDisplay, setSectionsToDisplay] =
-    useState<ExperienceSection[]>(sections);
-
-  /**
-   * Updates the section content.
-   *
-   * @param title the title of the section
-   * @param content the content to add to the section
-   */
-  const updateSectionContent = (title: string, content: string) => {
-    const updatedSection = sectionsToDisplay.find((s) => s.title === title);
-
-    if (updatedSection) {
-      updatedSection.content = content;
-      const newSections = [...sectionsToDisplay];
-      const index = newSections.findIndex((s) => s.title === title);
-      if (index !== -1) {
-        newSections.splice(index, 1, updatedSection);
-      }
-      setSectionsToDisplay(newSections);
-    }
-  };
-
-  /**
-   * Updates the section content when the page loads.
-   */
-  useEffect(() => {
-    sections.map((s) => {
-      fetch(s.contentPath || "")
-        .then((response) => response.text())
-        .then((text) => updateSectionContent(s.title, text))
-        .catch((error) => console.error("Error fetching Markdown:", error));
-    });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
   /** FUNCTIONS */
 
   /**
@@ -98,7 +39,7 @@ export const ExperienceCard = ({
   const displayContent = (): JSX.Element => {
     const sectionItems: JSX.Element[] = [];
 
-    sections.forEach((s, i) =>
+    roles.forEach((s, i) =>
       sectionItems.push(
         <div key={s.title}>
           <div className="text-black dark:text-jps-cream flex flex-col normal-case">
@@ -124,7 +65,7 @@ export const ExperienceCard = ({
               </ReactMarkdown>
             </div>
           </div>
-          {i !== sections.length - 1 && (
+          {i !== roles.length - 1 && (
             <hr className="my-4 h-0.5 bg-black border-black dark:border-jps-cream dark:bg-jps-cream" />
           )}
         </div>

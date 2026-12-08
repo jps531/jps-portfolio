@@ -1,27 +1,18 @@
 import { cn } from "@/lib/utils";
 import Image from "next/image";
-import { useState, useEffect } from "react";
 import { FaCalendarAlt } from "react-icons/fa";
 import ReactMarkdown from "react-markdown";
 import rehypeExternalLinks from "rehype-external-links";
 import { externalLinks, NewTabNote } from "./new-tab-note";
 
+import type { ProjectContent } from "@/lib/content";
+
 /**
- * The Project Card component props.
+ * The Project Card component props: a project from content/projects/, and its colours.
  */
-export type ProjectCardProps = {
-  name: string;
-  dateRange?: string;
-  headerImage: string;
-  headerAlt: string;
-  logoImage: string;
-  logoAlt: string;
-  link?: string;
-  linkTitle?: string;
+export type ProjectCardProps = ProjectContent & {
   sideBarClass?: string;
   iconClass?: string;
-  content: string;
-  contentPath?: string;
 };
 
 /**
@@ -38,27 +29,8 @@ export const ProjectCard = ({
   linkTitle,
   sideBarClass = "",
   iconClass = "",
-  content = "",
-  contentPath = "",
+  content,
 }: ProjectCardProps) => {
-  /** HOOKS */
-
-  /**
-   * The content to display.
-   */
-  const [contentToDisplay, setContentToDisplay] = useState<string>(content);
-
-  /**
-   * Updates the section content when the page loads.
-   */
-  useEffect(() => {
-    fetch(contentPath || "")
-      .then((response) => response.text())
-      .then((text) => setContentToDisplay(text))
-      .catch((error) => console.error("Error fetching Markdown:", error));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
   /** RETURN */
 
   return (
@@ -113,7 +85,7 @@ export const ProjectCard = ({
       <div className="flex flex-col justify-center h-fit w-full p-2 px-4">
         <div className="prose dark:prose-dark text-left prose-a:text-black dark:prose-a:text-jps-cream prose-li:font-medium prose-li:text-sm prose-li:text-black dark:prose-li:text-jps-cream prose-pre:text-black w-full !max-w-full">
           <ReactMarkdown rehypePlugins={[[rehypeExternalLinks, externalLinks]]}>
-            {contentToDisplay}
+            {content}
           </ReactMarkdown>
         </div>
       </div>
