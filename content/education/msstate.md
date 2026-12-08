@@ -7,7 +7,7 @@ headerAlt: Mississippi State University Campus
 logoImage: /msstate.png
 logoAlt: Mississippi State University Logo
 link: https://cse.msstate.edu
-linkTitle: cse.msstate.com
+linkTitle: cse.msstate.edu
 notes:
   - B.S. in Software Engineering
   - Minor in Philosophy

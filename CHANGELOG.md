@@ -4,13 +4,20 @@ What changed in each version of the site. The version live on the site is in its
 MAJOR.MINOR.PATCH: MAJOR for a change in what the site is (a redesign), MINOR for something new or
 changed that visitors see, PATCH for a fix ([CONTRIBUTING.md](CONTRIBUTING.md#releases)).
 
-## 0.3.7
+## 0.3.8
 
 - **The card and passion text is part of the page itself**, instead of loading a moment after it.
   It's there for visitors without JavaScript, search engines and link previews. The words haven't
   changed.
 - **The site's text files are no longer published on their own**, so addresses such as
   `/camgian-lead.md` no longer work.
+
+## 0.3.7
+
+- **The Mississippi State link's text now reads "cse.msstate.edu"**, matching where it goes; it said
+  "cse.msstate.com".
+- **The "This Website" header photo's alt text is now "Downtown Starkville, MS"**, where it had the
+  Hail State Unis photo's description.
 
 ## 0.3.6
 
