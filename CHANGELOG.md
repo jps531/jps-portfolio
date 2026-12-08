@@ -4,6 +4,11 @@ What changed in each version of the site. The version live on the site is in its
 MAJOR.MINOR.PATCH: MAJOR for a change in what the site is (a redesign), MINOR for something new or
 changed that visitors see, PATCH for a fix ([CONTRIBUTING.md](CONTRIBUTING.md#releases)).
 
+## 0.3.5
+
+- **Screen readers say when a link opens in a new tab.** Every link that opens a new tab (all 43 on
+  the page) ends with "(opens in new tab)", read as part of its name and not shown on screen.
+
 ## 0.3.4
 
 - **Two typos fixed** in the Camgian Lead Software Engineer role: "Techncial" is now "Technical", and

@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 import { JSX } from "react";
+import { NewTabNote } from "./new-tab-note";
 
 /**
  * The Tool Badge component props.
@@ -38,6 +39,7 @@ export const ToolBadge = ({
       <span className="font-bold text-lg flex flex-col text-center items-center justify-center align-middle">
         {title}
       </span>
+      <NewTabNote />
     </a>
   );
 };
