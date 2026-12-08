@@ -32,7 +32,7 @@ export const SkillBadge = ({
       <PopoverTrigger>
         <div
           className={cn(
-            "bg-black cursor-pointer text-white min-w-72 flex flex-col gap-2 w-fit p-4 rounded-xl hover:scale-[101%] transition duration-200 ease-in-out hover:brightness-110",
+            "bg-black cursor-pointer text-white min-w-72 flex flex-col gap-2 w-fit p-4 rounded-xl motion-safe:hover:scale-[101%] transition duration-200 ease-in-out hover:brightness-110",
             badgeClass
           )}
         >

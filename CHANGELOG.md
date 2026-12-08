@@ -4,6 +4,12 @@ What changed in each version of the site. The version live on the site is in its
 MAJOR.MINOR.PATCH: MAJOR for a change in what the site is (a redesign), MINOR for something new or
 changed that visitors see, PATCH for a fix ([CONTRIBUTING.md](CONTRIBUTING.md#releases)).
 
+## 0.3.1
+
+- **Less movement for visitors who ask for it.** When a device's "reduce motion" setting is on, cards
+  and badges no longer grow on hover, the headshot no longer jumps in, and the header changes size at
+  once instead of animating. Nothing changes for anyone else.
+
 ## 0.2.1
 
 - **Screen readers can find their way around the page.** Your name is the page's main heading, each
