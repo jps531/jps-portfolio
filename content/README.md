@@ -41,6 +41,7 @@ If a file is missing a field the page needs, the build stops and names the file 
 | `projects/<project>.md`          | The project's card: the same card fields (`location` isn't shown), and its description as the text                                                              |
 | `skills/<skill>.md`              | `title`; the popover's description as the text, in Markdown                                                                                                     |
 | `passions/<passion>.md`          | `title`; its text in Markdown                                                                                                                                   |
+| `tool-groups/<group>.md`         | `title`: the heading of a group of tools                                                                                                                        |
 
 Images (`headerImage`, `logoImage`) are paths to files in `public/`.
 
@@ -53,5 +54,7 @@ The order things appear in, and their colours and icons, are in the code:
 - **A skill or passion:** `src/app/config/skills.tsx` or `passions.tsx` lists each by its file name
   (`slug`), with its icon and colours.
 - **A role:** add its file name to the company's `roles` list.
+- **A group of tools:** `src/app/config/tools.tsx` lists each group by its file name (`slug`), with
+  its tools, in order.
 
 Links in the Markdown open in a new tab, and screen readers are told they do.

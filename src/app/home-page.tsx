@@ -23,7 +23,7 @@ import { FiBox } from "react-icons/fi";
 import { BiCodeAlt } from "react-icons/bi";
 import { GiSkills } from "react-icons/gi";
 import { TbPhotoFilled } from "react-icons/tb";
-import { tools } from "./config/tools";
+import { toolGroups } from "./config/tools";
 import { softSkills } from "./config/skills";
 import { PiStarFill } from "react-icons/pi";
 import { passions } from "./config/passions";
@@ -33,7 +33,13 @@ import { skipLinkText } from "./config/accessibility-text";
  * The App Home page.
  */
 export function HomePage({ content }: { content: SiteContent }) {
-  const { intro, experience, education, projects } = content;
+  const {
+    intro,
+    experience,
+    education,
+    projects,
+    toolGroups: groupHeadings,
+  } = content;
 
   /** HOOKS */
 
@@ -172,8 +178,20 @@ export function HomePage({ content }: { content: SiteContent }) {
       title="Tools and Technologies"
       icon={<BiCodeAlt className="h-7 w-7" />}
     >
-      <div className="flex flex-row flex-wrap justify-center items-center gap-4">
-        {tools}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 w-full">
+        {toolGroups.map(({ slug, tools }) => (
+          <div
+            key={slug}
+            className="flex flex-col items-center gap-5 rounded-xl bg-black/10 dark:bg-jps-cream/10 px-4 py-5"
+          >
+            <h3 className="text-xl font-extrabold uppercase">
+              {groupHeadings[slug].title}
+            </h3>
+            <div className="flex flex-row flex-wrap justify-center items-center gap-4">
+              {tools}
+            </div>
+          </div>
+        ))}
       </div>
     </Section>
   );

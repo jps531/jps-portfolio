@@ -4,6 +4,19 @@ What changed in each version of the site. The version live on the site is in its
 MAJOR.MINOR.PATCH: MAJOR for a change in what the site is (a redesign), MINOR for something new or
 changed that visitors see, PATCH for a fix ([CONTRIBUTING.md](CONTRIBUTING.md#releases)).
 
+## 0.5.0
+
+- **Tools and Technologies is in groups**, each on its own card with its heading, two across on wider
+  screens: Languages, Frontend, Backend, Data Handling, Testing and Linting, Web Hosting and
+  Analytics, Code Management, Development Tools, Organization and Design Tools.
+- **34 new tools**: Rust, Go, PyQt, FastAPI, Prefect, pandas, NumPy, Pillow, Shapely, pyproj,
+  PyYAML, Beautiful Soup, Vitest, Jest, pytest, Playwright, Ruff, ESLint, jsx-a11y, AWS, NGINX,
+  Let's Encrypt / Certbot, Cloudflare Turnstile, Cloudinary, Bitbucket, GitHub Actions, Dependabot,
+  JetBrains, uv, Claude Code, Microsoft Copilot, Confluence, Jama and draw.io.
+- **"TRPC" is now "tRPC", and "GitHub CoPilot" is "GitHub Copilot"**, as those projects spell them.
+- **In dark mode, the darkest badges have a thin cream edge**, so they don't disappear against
+  their card.
+
 ## 0.4.0
 
 - **The Camgian card has a green gradient**, like the Adtran card's: from the dark forest green,
