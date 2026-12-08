@@ -8,6 +8,8 @@ changed that visitors see, PATCH for a fix ([CONTRIBUTING.md](CONTRIBUTING.md#re
 
 - **Hovering a tool or soft-skill badge shows a ring around it** instead of brightening it, so its
   text keeps its contrast. The ring is black in light mode and cream in dark mode.
+- **Moving to a badge with the keyboard shows the same ring**, in place of the browser's own focus
+  outline.
 
 ## 0.3.1
 
