@@ -1,51 +1,38 @@
-import { JSX, useEffect, useState } from "react";
+import { JSX } from "react";
 import ReactMarkdown from "react-markdown";
 import rehypeExternalLinks from "rehype-external-links";
 import { externalLinks } from "./new-tab-note";
 import Image from "next/image";
+import { useContent } from "../content-context";
 
 /**
  * The Passion Section type.
  */
 export type PassionCardProps = {
-  title: string;
+  /** The passion's file in content/passions/, without `.md`. */
+  slug: string;
   icon?: JSX.Element;
   headerImage?: string;
   headerAlt?: string;
   sideBarClass?: string;
-  content: string;
-  contentPath?: string;
 };
 
 /**
  * The Passion Card component.
  */
 export const PassionCard = ({
-  title,
+  slug,
   icon,
   headerImage,
   headerAlt,
   sideBarClass,
-  content,
-  contentPath,
 }: PassionCardProps) => {
   /** HOOKS */
 
   /**
-   * The content to display.
+   * The passion's title and Markdown, from content/passions/.
    */
-  const [contentToDisplay, setContentToDisplay] = useState<string>(content);
-
-  /**
-   * Updates the section content when the page loads.
-   */
-  useEffect(() => {
-    fetch(contentPath || "")
-      .then((response) => response.text())
-      .then((text) => setContentToDisplay(text))
-      .catch((error) => console.error("Error fetching Markdown:", error));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  const { title, content } = useContent().passions[slug];
 
   /** RETURN */
 
@@ -77,7 +64,7 @@ export const PassionCard = ({
       <div className="flex flex-col justify-center h-fit w-full p-2 px-4">
         <div className="prose dark:prose-dark text-left prose-a:text-black dark:prose-a:text-jps-cream prose-li:font-medium prose-li:text-sm prose-li:text-black dark:prose-li:text-jps-cream prose-pre:text-black w-full !max-w-full">
           <ReactMarkdown rehypePlugins={[[rehypeExternalLinks, externalLinks]]}>
-            {contentToDisplay}
+            {content}
           </ReactMarkdown>
         </div>
       </div>

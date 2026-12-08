@@ -5,13 +5,14 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { useContent } from "../content-context";
 
 /**
  * The Skill Badge component props.
  */
 export type SkillBadgeProps = {
-  title: string;
-  description?: string;
+  /** The skill's file in content/skills/, without `.md`. */
+  slug: string;
   icon?: JSX.Element;
   badgeClass?: string;
 };
@@ -20,11 +21,17 @@ export type SkillBadgeProps = {
  * The Skill Badge component.
  */
 export const SkillBadge = ({
-  title,
-  description,
+  slug,
   icon,
   badgeClass,
 }: SkillBadgeProps): JSX.Element => {
+  /** HOOKS */
+
+  /**
+   * The skill's title and description, from content/skills/.
+   */
+  const { title, description } = useContent().skills[slug];
+
   /** RETURN */
 
   return (

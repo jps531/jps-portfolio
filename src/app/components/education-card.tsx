@@ -3,31 +3,13 @@ import { FaCalendarAlt } from "react-icons/fa";
 import { FaLocationDot } from "react-icons/fa6";
 import { NewTabNote } from "./new-tab-note";
 
-/**
- * The Education Section type.
- */
-export type EducationSection = {
-  title: string;
-  dateRange: string;
-  content: string;
-  contentPath?: string;
-};
+import type { EducationContent } from "@/lib/content";
 
 /**
- * The Education Card component props.
+ * The Education Card component props: a school from content/education/, and its colours.
  */
-export type EducationCardProps = {
-  name: string;
-  dateRange?: string;
-  location?: string;
-  headerImage: string;
-  headerAlt: string;
-  logoImage: string;
-  logoAlt: string;
-  link?: string;
-  linkTitle?: string;
+export type EducationCardProps = EducationContent & {
   sideBarClass?: string;
-  notes?: string[];
 };
 
 /**
