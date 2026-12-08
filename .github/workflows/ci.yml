@@ -1,8 +1,8 @@
 # Checks every pull request (Dependabot's included) and every push to main:
 # formatting, lint, types, the tests, that version.txt, package.json and
 # CHANGELOG.md agree, that the site builds and its static export is complete,
-# and that no placeholder for the owner's words is left in it (CLAUDE.md, "The
-# words on the site").
+# that axe finds no accessibility problems in it, and that no placeholder for
+# the owner's words is left in it (CLAUDE.md, "The words on the site").
 name: CI
 
 on:
@@ -61,3 +61,9 @@ jobs:
         run: pnpm build
       - name: The export is complete and holds nothing too big to publish
         run: node scripts/check-export.mjs
+      # axe-core in Chromium, in light mode, dark mode and on a phone-sized screen. The badges'
+      # gradients, which axe can't measure, are checked by scripts/contrast.test.mjs (Tests).
+      - name: Chromium for the accessibility check
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Accessibility (axe, WCAG 2.2 A and AA)
+        run: pnpm a11y

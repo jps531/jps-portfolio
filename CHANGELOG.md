@@ -4,6 +4,11 @@ What changed in each version of the site. The version live on the site is in its
 MAJOR.MINOR.PATCH: MAJOR for a change in what the site is (a redesign), MINOR for something new or
 changed that visitors see, PATCH for a fix ([CONTRIBUTING.md](CONTRIBUTING.md#releases)).
 
+## 0.3.3
+
+- **Screen readers name the dark-mode button** "Theme switcher", where before they announced only
+  "button". Its icon is no longer read out.
+
 ## 0.3.2
 
 - **Hovering a tool or soft-skill badge shows a ring around it** instead of brightening it, so its
