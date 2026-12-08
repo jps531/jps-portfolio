@@ -47,7 +47,7 @@ export function badges(source) {
     .split(/<(?:ToolBadge|SkillBadge|PassionCard)\b/)
     .slice(1)
     .map((block) => {
-      const title = block.match(/title="([^"]+)"/)[1];
+      const title = block.match(/(?:title|slug)="([^"]+)"/)[1];
       const classes = (
         block.match(/(?:badgeClass|sideBarClass)="([^"]+)"/)?.[1] ?? ""
       )

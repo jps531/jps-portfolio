@@ -1,3 +1,8 @@
+---
+title: Lead Software Engineer
+dateRange: 04/2025 - Present
+---
+
 - Serves as Engineering Technical Lead for the Loram program.
   - Leads daily standup meetings and continuously coordinates with product, management, and engineers to stay in sync, determine plans, and tackle issues.
   - Took over as ETL between Phase 2 and Phase 3 of the program, leading the team through personnel turnover, scalability concerns, and deployment turbulence during the deployment of Phase 2. Led and coordinated the effort to address these concerns with a re-architecture of the backend and database systems as part of Phase 3.

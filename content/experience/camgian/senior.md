@@ -1,3 +1,8 @@
+---
+title: Senior Software Engineer
+dateRange: 10/2022 - 03/2025
+---
+
 - Worked on the Cognition product since its inception, from whiteboarding, mockups, formal designs, and prototypes, all the way to a completed minimum viable product.
   - Worked with executives, upper management, marketing, and product development to formulate and refine initial ideas.
   - Developed multiple prototypes that were presented to prospective customers, including an interactive Figma mockup and a live demo application with static data.

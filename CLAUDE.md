@@ -21,7 +21,7 @@ human voice.
 
 - **Where a change needs words, leave a placeholder**: `TODO(owner): <what's needed>`, for example
   `TODO(owner): alt text for the Adtran header photo`. Don't write a draft for the owner to edit. List
-  every placeholder in the PR description. CI fails while any is left in `src/` or `public/`, so
+  every placeholder in the PR description. CI fails while any is left in `src/`, `public/` or `content/`, so
   none can reach the live site.
 - **Reviewing is welcome.** Point out spelling, grammar, inconsistencies (a tense that changes, a
   name spelled two ways) and anything that may be untrue. Quote the line and the fix, in chat or the

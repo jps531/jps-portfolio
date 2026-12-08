@@ -8,11 +8,11 @@ once CI passes ([docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)).
 ## How it's built
 
 - **Next.js 16 (App Router) and React 19**, written in TypeScript. The whole site is one page,
-  `src/app/page.tsx`, exported at build time as plain files in `out/`: nothing runs on a server.
+  `src/app/home-page.tsx` (its words from `content/`), exported at build time as plain files in `out/`: nothing runs on a server.
 - **Tailwind CSS 3** for styling, with the site's colours in `tailwind.config.ts`, and
   [shadcn/ui](https://ui.shadcn.com) components (built on Radix UI) for the dropdown and popovers.
 - **Light and dark mode**, following the visitor's system setting unless they choose one.
-- **The words** come from the Markdown files in `public/` and from `src/app/config/`. Every word on
+- **The words** come from the Markdown files in `content/`, read when the site is built. Every word on
   the site is written by the owner, not by an AI agent ([CLAUDE.md](CLAUDE.md), "The words on the
   site").
 
@@ -62,12 +62,15 @@ passes, a GitHub release is published for it ([CONTRIBUTING.md, Releases](CONTRI
 
 | Path                           | What it is                                                                                                                                                                                                                          |
 | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/app/page.tsx`             | The page: its header, sections and their order                                                                                                                                                                                      |
+| `content/`                     | The words: one Markdown file per card, skill and passion, plus the intro ([content/README.md](content/README.md))                                                                                                                   |
+| `src/app/page.tsx`             | Reads `content/` at build time and hands it to `src/app/home-page.tsx`                                                                                                                                                              |
+| `src/app/home-page.tsx`        | The page: its header, sections and their order                                                                                                                                                                                      |
 | `src/app/layout.tsx`           | The HTML shell: font, page title and description                                                                                                                                                                                    |
 | `src/app/components/`          | The site's components: cards for experience, education, projects and passions; tool and skill badges; the profile picture, header stripes, section wrapper and dark-mode menu                                                       |
-| `src/app/config/`              | What fills the page: names, dates, links and colours, plus the tool, skill and passion lists                                                                                                                                        |
+| `src/app/config/`              | The tool list, and the colours and icons of the cards, skills and passions, in the order they appear                                                                                                                                |
+| `src/lib/content.ts`           | Reads `content/`, and stops the build with the file's name if one is missing something                                                                                                                                              |
 | `src/components/ui/`           | shadcn/ui components (dropdown menu, popover, select)                                                                                                                                                                               |
-| `public/`                      | Images, the résumé PDF, and the Markdown each card's text is loaded from. Everything here is published                                                                                                                              |
+| `public/`                      | Images and the résumé PDF. Everything here is published                                                                                                                                                                             |
 | `.github/`                     | CI, deploys and releases (`workflows/`), and Dependabot (`dependabot.yml`)                                                                                                                                                          |
 | `scripts/`                     | `release.mjs`, which reads the version and CHANGELOG for CI and releases; `check-export.mjs`, which checks the export; `check-a11y.mjs`, which runs axe on it; and the tests, including `contrast.test.mjs` for the badges' colours |
 | `docs/DEPLOYMENT.md`           | How the site is deployed, and the one-time AWS setup                                                                                                                                                                                |

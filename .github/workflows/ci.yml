@@ -53,7 +53,7 @@ jobs:
         run: node scripts/release.mjs check
       - name: No placeholder left for the owner's words
         run: |
-          if grep -rn --exclude-dir=node_modules "TODO(owner)" src public; then
+          if grep -rn --exclude-dir=node_modules "TODO(owner)" src public content; then
             echo "::error::Placeholders above are waiting for the owner's words (CLAUDE.md, 'The words on the site')." >&2
             exit 1
           fi
