@@ -4,6 +4,11 @@ What changed in each version of the site. The version live on the site is in its
 MAJOR.MINOR.PATCH: MAJOR for a change in what the site is (a redesign), MINOR for something new or
 changed that visitors see, PATCH for a fix ([CONTRIBUTING.md](CONTRIBUTING.md#releases)).
 
+## 0.3.2
+
+- **Hovering a tool or soft-skill badge shows a ring around it** instead of brightening it, so its
+  text keeps its contrast. The ring is black in light mode and cream in dark mode.
+
 ## 0.3.0
 
 - **Easier-to-read colours.** Every piece of text now meets the WCAG AA contrast minimum (4.5:1) in
