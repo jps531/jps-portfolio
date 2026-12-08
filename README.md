@@ -39,10 +39,12 @@ pnpm test
 node scripts/release.mjs check
 pnpm build
 node scripts/check-export.mjs
+pnpm a11y
 ```
 
 These are the checks CI runs on every pull request (`.github/workflows/ci.yml`), plus one more that
-fails while any `TODO(owner)` placeholder is left. A PR should be green before it's merged.
+fails while any `TODO(owner)` placeholder is left. `pnpm a11y` needs Chromium for Playwright, once:
+`pnpm exec playwright install chromium`. A PR should be green before it's merged.
 `pnpm prettier-write` fixes formatting, and `pnpm build && pnpm start` serves the static export
 (`out/`) at `http://localhost:3000`, the way S3 will (it needs Python 3).
 
@@ -58,18 +60,18 @@ passes, a GitHub release is published for it ([CONTRIBUTING.md, Releases](CONTRI
 
 ## What's in the repository
 
-| Path                           | What it is                                                                                                                                                                    |
-| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/app/page.tsx`             | The page: its header, sections and their order                                                                                                                                |
-| `src/app/layout.tsx`           | The HTML shell: font, page title and description                                                                                                                              |
-| `src/app/components/`          | The site's components: cards for experience, education, projects and passions; tool and skill badges; the profile picture, header stripes, section wrapper and dark-mode menu |
-| `src/app/config/`              | What fills the page: names, dates, links and colours, plus the tool, skill and passion lists                                                                                  |
-| `src/components/ui/`           | shadcn/ui components (dropdown menu, popover, select)                                                                                                                         |
-| `public/`                      | Images, the résumé PDF, and the Markdown each card's text is loaded from. Everything here is published                                                                        |
-| `.github/`                     | CI, deploys and releases (`workflows/`), and Dependabot (`dependabot.yml`)                                                                                                    |
-| `scripts/`                     | `release.mjs`, which reads the version and CHANGELOG for CI and releases; `check-export.mjs`, which checks the export; and their tests                                        |
-| `docs/DEPLOYMENT.md`           | How the site is deployed, and the one-time AWS setup                                                                                                                          |
-| `CONTRIBUTING.md`, `CLAUDE.md` | The rules for changing anything here                                                                                                                                          |
+| Path                           | What it is                                                                                                                                                                                                                          |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/app/page.tsx`             | The page: its header, sections and their order                                                                                                                                                                                      |
+| `src/app/layout.tsx`           | The HTML shell: font, page title and description                                                                                                                                                                                    |
+| `src/app/components/`          | The site's components: cards for experience, education, projects and passions; tool and skill badges; the profile picture, header stripes, section wrapper and dark-mode menu                                                       |
+| `src/app/config/`              | What fills the page: names, dates, links and colours, plus the tool, skill and passion lists                                                                                                                                        |
+| `src/components/ui/`           | shadcn/ui components (dropdown menu, popover, select)                                                                                                                                                                               |
+| `public/`                      | Images, the résumé PDF, and the Markdown each card's text is loaded from. Everything here is published                                                                                                                              |
+| `.github/`                     | CI, deploys and releases (`workflows/`), and Dependabot (`dependabot.yml`)                                                                                                                                                          |
+| `scripts/`                     | `release.mjs`, which reads the version and CHANGELOG for CI and releases; `check-export.mjs`, which checks the export; `check-a11y.mjs`, which runs axe on it; and the tests, including `contrast.test.mjs` for the badges' colours |
+| `docs/DEPLOYMENT.md`           | How the site is deployed, and the one-time AWS setup                                                                                                                                                                                |
+| `CONTRIBUTING.md`, `CLAUDE.md` | The rules for changing anything here                                                                                                                                                                                                |
 
 ## Dependencies
 

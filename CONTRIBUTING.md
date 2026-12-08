@@ -19,8 +19,9 @@ says something untrue, or that reads as if someone else wrote it, is a bug whate
 - **Show a mockup before changing anything visitors see** (a screenshot or a sketch in the PR or in
   chat), and wait for a yes.
 - **CI must be green** before merging (`.github/workflows/ci.yml`): formatting, lint, types, the
-  tests, the version check, no placeholder left for the owner's words, the production build, and
-  the export check. Run the same locally first:
+  tests, the version check, no placeholder left for the owner's words, the production build, the
+  export check, and the accessibility check (axe; it needs `pnpm exec playwright install chromium`
+  once). Run the same locally first:
 
   ```
   pnpm install --frozen-lockfile
@@ -31,6 +32,7 @@ says something untrue, or that reads as if someone else wrote it, is a bug whate
   node scripts/release.mjs check
   pnpm build
   node scripts/check-export.mjs
+  pnpm a11y
   ```
 
 - Commit messages say why, not only what.
@@ -55,11 +57,12 @@ pnpm build && pnpm start  # the static export (out/), served locally the way S3 
 | When you change…                                                               | …also change                                                                                                                                                                                        |
 | ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | A dependency                                                                   | `package.json` and `pnpm-lock.yaml`, through `pnpm add` or `pnpm install`.                                                                                                                          |
-| A colour a visitor reads text on (`tailwind.config.ts`, a badge or card class) | Check its contrast against WCAG 2.2 AA (4.5:1 for normal text, 3:1 for large), in light and dark mode.                                                                                              |
+| A colour a visitor reads text on (`tailwind.config.ts`, a badge or card class) | Check its contrast against WCAG 2.2 AA (4.5:1 for normal text, 3:1 for large), in light and dark mode. `pnpm test` checks the badges' gradients and `pnpm a11y` the rest.                           |
 | A section of the page (`src/app/page.tsx`)                                     | Anything that links to it by its `id`.                                                                                                                                                              |
 | What visitors see                                                              | `version.txt`, `package.json`'s `version` and a CHANGELOG.md entry, in the same PR ([Releases](#releases)). `node scripts/release.mjs check` fails until the three agree.                           |
 | `scripts/release.mjs`                                                          | Its tests in `scripts/release.test.mjs`.                                                                                                                                                            |
 | Anything in `public/`                                                          | It's published as it is, at the site's root. Keep photos at the size the page draws them at (the export check fails on any file over 1 MiB), and don't put anything there that shouldn't be public. |
+| `scripts/check-a11y.mjs`'s `WAITING` list                                      | Remove an entry once the owner's words fix it, so axe checks that part again.                                                                                                                       |
 | `scripts/check-export.mjs`                                                     | Its tests in `scripts/check-export.test.mjs`.                                                                                                                                                       |
 | A command or check                                                             | This file's commands, `.github/workflows/ci.yml`, and `deploy.yml` if a deploy runs it too.                                                                                                         |
 
