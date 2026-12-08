@@ -4,6 +4,14 @@ What changed in each version of the site. The version live on the site is in its
 MAJOR.MINOR.PATCH: MAJOR for a change in what the site is (a redesign), MINOR for something new or
 changed that visitors see, PATCH for a fix ([CONTRIBUTING.md](CONTRIBUTING.md#releases)).
 
+## 0.6.0
+
+- **Soft Skills and Principles open in place.** Each one is a card with its colour as a tile behind
+  its icon, two across on wider screens. Clicking or tapping its name opens its description
+  underneath, and an arrow shows it can open. Any number can be open at once. The pop-up they used
+  before is gone.
+- **Three new principles:** Leadership, Responsible AI Usage and Active Learner.
+
 ## 0.5.0
 
 - **Tools and Technologies is in groups**, each on its own card with its heading, two across on wider
