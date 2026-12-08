@@ -28,7 +28,7 @@ export const ToolBadge = ({
       href={link}
       rel="noopener noreferrer"
       className={cn(
-        "bg-black text-white flex flex-row gap-2 w-fit p-2 rounded-xl hover:scale-[101%] transition duration-200 ease-in-out hover:brightness-110",
+        "bg-black text-white flex flex-row gap-2 w-fit p-2 rounded-xl motion-safe:hover:scale-[101%] transition duration-200 ease-in-out hover:brightness-110",
         badgeClass
       )}
     >

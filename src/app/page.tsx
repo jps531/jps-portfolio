@@ -92,12 +92,11 @@ export default function Home() {
     <header
       style={{
         height: `${headerHeight}px`,
-        transition: "0.4s",
         boxShadow: headerCollapsed
           ? "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)"
           : "",
       }}
-      className="sticky top-0 z-10 bg-jps-cream dark:bg-black pt-4 gap-6 md:gap-8 w-full flex flex-row md:flex-row items-center text-center justify-center max-h-72 transition ease-in-out delay-50"
+      className="sticky top-0 z-10 bg-jps-cream dark:bg-black pt-4 gap-6 md:gap-8 w-full flex flex-row md:flex-row items-center text-center justify-center max-h-72 [transition:0.4s] motion-reduce:[transition:none]"
     >
       <ProfilePicture
         size={headerHeight * 0.75}

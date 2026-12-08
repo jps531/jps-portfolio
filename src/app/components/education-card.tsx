@@ -48,7 +48,7 @@ export const EducationCard = ({
   /** RETURN */
 
   return (
-    <div className="rounded-xl w-fit h-fit bg-black/10 dark:bg-jps-cream/10 flex flex-col hover:scale-[101%] transition duration-200 ease-in-out">
+    <div className="rounded-xl w-fit h-fit bg-black/10 dark:bg-jps-cream/10 flex flex-col motion-safe:hover:scale-[101%] transition duration-200 ease-in-out">
       <div
         className={`flex flex-col justify-start h-auto text-center w-full md:w-96 bg-black text-white rounded-t-xl uppercase ${sideBarClass}`}
       >
