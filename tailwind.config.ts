@@ -19,7 +19,13 @@ export default {
         "jps-cream": "#F3EBE1",
         "jps-green": "#006D52",
         "jps-blue": "#006FF4",
+        // Darker and lighter blues for text, which reach 4.5:1 contrast on the light and dark
+        // backgrounds where jps-blue doesn't.
+        "jps-blue-dark": "#0052B5",
+        "jps-blue-light": "#4D94FF",
         "camgian-green": "#00AD50",
+        // The Camgian card's background: white text on camgian-green is 2.96:1, on this 16.75:1.
+        "camgian-forest": "#112022",
         "adtran-blue": "#049ccd",
         "adtran-green": "#88cb6c",
         "adtran-purple": "#4262f2",

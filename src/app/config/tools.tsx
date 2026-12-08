@@ -77,8 +77,8 @@ export const tools: JSX.Element = (
     <ToolBadge
       title="Tailwind CSS"
       link="https://tailwindcss.com/"
-      icon={<RiTailwindCssFill className="h-8 w-8 text-white" />}
-      badgeClass="bg-sky-500"
+      icon={<RiTailwindCssFill className="h-8 w-8 text-black" />}
+      badgeClass="bg-sky-500 text-black"
     />
     <ToolBadge
       title="Python"
@@ -89,20 +89,20 @@ export const tools: JSX.Element = (
     <ToolBadge
       title="Java"
       link="https://www.java.com/"
-      icon={<FaJava className="h-8 w-8 text-white" />}
-      badgeClass="bg-orange-600"
+      icon={<FaJava className="h-8 w-8 text-black" />}
+      badgeClass="bg-orange-600 text-black"
     />
     <ToolBadge
       title="PostgreSQL"
       link="https://www.postgresql.org/"
-      icon={<BiLogoPostgresql className="h-8 w-8 text-white" />}
-      badgeClass="bg-cyan-600"
+      icon={<BiLogoPostgresql className="h-8 w-8 text-black" />}
+      badgeClass="bg-cyan-600 text-black"
     />
     <ToolBadge
       title="TRPC"
       link="https://trpc.io/"
-      icon={<SiTrpc className="h-8 w-8 text-white" />}
-      badgeClass="bg-cyan-500"
+      icon={<SiTrpc className="h-8 w-8 text-black" />}
+      badgeClass="bg-cyan-500 text-black"
     />
     <ToolBadge
       title="Prisma"
@@ -131,14 +131,14 @@ export const tools: JSX.Element = (
     <ToolBadge
       title="Figma"
       link="https://www.figma.com/"
-      icon={<PiFigmaLogoDuotone className="h-8 w-8 text-white" />}
-      badgeClass="!bg-gradient-to-r !from-red-500 !via-purple-500 !to-emerald-500"
+      icon={<PiFigmaLogoDuotone className="h-8 w-8 text-black" />}
+      badgeClass="!bg-gradient-to-r !from-red-500 !via-purple-500 !to-emerald-500 text-black"
     />
     <ToolBadge
       title="Docker"
       link="https://www.docker.com/"
-      icon={<FaDocker className="h-8 w-8 text-white" />}
-      badgeClass="bg-blue-500"
+      icon={<FaDocker className="h-8 w-8 text-black" />}
+      badgeClass="bg-blue-500 text-black"
     />
     <ToolBadge
       title="Ansible"
@@ -155,20 +155,20 @@ export const tools: JSX.Element = (
     <ToolBadge
       title="GitLab"
       link="https://about.gitlab.com/"
-      icon={<PiGitlabLogoDuotone className="h-8 w-8 text-white" />}
-      badgeClass="bg-orange-500"
+      icon={<PiGitlabLogoDuotone className="h-8 w-8 text-black" />}
+      badgeClass="bg-orange-500 text-black"
     />
     <ToolBadge
       title="GitHub CoPilot"
       link="https://github.com/features/copilot"
-      icon={<GoCopilot className="h-8 w-8 text-white" />}
-      badgeClass="!bg-gradient-to-r !from-teal-400 !via-blue-600 !to-purple-600"
+      icon={<GoCopilot className="h-8 w-8 text-black" />}
+      badgeClass="!bg-gradient-to-r !from-teal-400 !via-blue-500 !to-purple-500 text-black"
     />
     <ToolBadge
       title="Jenkins"
       link="https://www.jenkins.io/"
-      icon={<DiJenkins className="h-8 w-8 text-white" />}
-      badgeClass="bg-red-500"
+      icon={<DiJenkins className="h-8 w-8 text-black" />}
+      badgeClass="bg-red-500 text-black"
     />
     <ToolBadge
       title="Jira"
@@ -179,32 +179,32 @@ export const tools: JSX.Element = (
     <ToolBadge
       title="NGINX Proxy Manager"
       link="https://nginxproxymanager.com/"
-      icon={<SiNginxproxymanager className="h-8 w-8 text-white" />}
-      badgeClass="!bg-gradient-to-r !from-orange-500 !via-red-500 !to-purple-600"
+      icon={<SiNginxproxymanager className="h-8 w-8 text-black" />}
+      badgeClass="!bg-gradient-to-r !from-orange-500 !via-red-500 !to-purple-500 text-black"
     />
     <ToolBadge
       title="Turbo"
       link="https://turbo.build/"
-      icon={<SiTurborepo className="h-8 w-8 text-white" />}
-      badgeClass="!bg-gradient-to-r !from-red-500 !to-blue-600"
+      icon={<SiTurborepo className="h-8 w-8 text-black" />}
+      badgeClass="!bg-gradient-to-r !from-red-500 !to-blue-500 text-black"
     />
     <ToolBadge
       title="Storybook"
       link="https://storybook.js.org/"
-      icon={<SiStorybook className="h-8 w-8 text-white" />}
-      badgeClass="!bg-gradient-to-r !from-pink-500 !via-pink-600 !to-blue-600"
+      icon={<SiStorybook className="h-8 w-8 text-black" />}
+      badgeClass="!bg-gradient-to-r !from-pink-500 !via-pink-600 !to-blue-500 text-black"
     />
     <ToolBadge
       title="Keycloak"
       link="https://www.keycloak.org/"
-      icon={<SiKeycloak className="h-8 w-8 text-white" />}
-      badgeClass="!bg-gradient-to-r !from-sky-300 !to-sky-500"
+      icon={<SiKeycloak className="h-8 w-8 text-black" />}
+      badgeClass="!bg-gradient-to-r !from-sky-300 !to-sky-500 text-black"
     />
     <ToolBadge
       title="PostHog"
       link="https://posthog.com/"
-      icon={<SiPosthog className="h-8 w-8 text-white" />}
-      badgeClass="!bg-gradient-to-r !from-blue-500 !via-orange-600 !to-amber-500"
+      icon={<SiPosthog className="h-8 w-8 text-black" />}
+      badgeClass="!bg-gradient-to-r !from-blue-500 !via-orange-600 !to-amber-500 text-black"
     />
     <ToolBadge
       title="DBeaver"
@@ -215,14 +215,14 @@ export const tools: JSX.Element = (
     <ToolBadge
       title="MS Office"
       link="https://www.office.com/"
-      icon={<FaMicrosoft className="h-8 w-8 text-white" />}
-      badgeClass="bg-orange-600"
+      icon={<FaMicrosoft className="h-8 w-8 text-black" />}
+      badgeClass="bg-orange-600 text-black"
     />
     <ToolBadge
       title="iWork"
       link="https://www.apple.com/iwork/"
-      icon={<FaApple className="h-8 w-8 text-white" />}
-      badgeClass="!bg-gradient-to-r !from-blue-500 !to-green-500"
+      icon={<FaApple className="h-8 w-8 text-black" />}
+      badgeClass="!bg-gradient-to-r !from-blue-500 !to-green-500 text-black"
     />
     <ToolBadge
       title="Adobe Photoshop"

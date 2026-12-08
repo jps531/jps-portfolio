@@ -79,7 +79,7 @@ export default function Home() {
           {appInfo.lastName}
         </span>
       </h1>
-      <span className="text-jps-blue font-extrabold text-[10px] md:text-lg uppercase hidden md:block">
+      <span className="text-jps-blue-dark dark:text-jps-blue-light font-extrabold text-[10px] md:text-lg uppercase hidden md:block">
         {appInfo.subtitles.join(" | ")}
       </span>
     </div>
@@ -280,7 +280,7 @@ export default function Home() {
    */
   const appFooter: JSX.Element = (
     <aside className="md:hidden sticky bottom-0 w-full p-4 h-fit z-20 flex flex-col items-center justify-center bg-jps-cream dark:bg-black">
-      <span className="text-jps-blue font-extrabold text-xs uppercase">
+      <span className="text-jps-blue-dark dark:text-jps-blue-light font-extrabold text-xs uppercase">
         {appInfo.subtitles.join(" | ")}
       </span>
     </aside>

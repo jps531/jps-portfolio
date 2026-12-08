@@ -4,6 +4,16 @@ What changed in each version of the site. The version live on the site is in its
 MAJOR.MINOR.PATCH: MAJOR for a change in what the site is (a redesign), MINOR for something new or
 changed that visitors see, PATCH for a fix ([CONTRIBUTING.md](CONTRIBUTING.md#releases)).
 
+## 0.3.0
+
+- **Easier-to-read colours.** Every piece of text now meets the WCAG AA contrast minimum (4.5:1) in
+  light and dark mode:
+  - The blue in the header and the role dates is darker in light mode and lighter in dark mode.
+  - The Camgian card is a dark forest green, and the This Website card a darker blue.
+  - Taylorsville's card has black text on its gold.
+  - Tools, soft skills and passions that were white on a bright colour now have black text and black
+    icons. A few gradients use a slightly lighter shade where even black wasn't enough.
+
 ## 0.2.1
 
 - **Screen readers can find their way around the page.** Your name is the page's main heading, each
