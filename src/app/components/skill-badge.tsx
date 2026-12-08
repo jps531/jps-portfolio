@@ -5,7 +5,10 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import ReactMarkdown from "react-markdown";
+import rehypeExternalLinks from "rehype-external-links";
 import { useContent } from "../content-context";
+import { externalLinks } from "./new-tab-note";
 
 /**
  * The Skill Badge component props.
@@ -55,7 +58,9 @@ export const SkillBadge = ({
         </div>
       </PopoverTrigger>
       <PopoverContent className={cn("font-montserrat font-semibold text-sm ")}>
-        {description}
+        <ReactMarkdown rehypePlugins={[[rehypeExternalLinks, externalLinks]]}>
+          {description}
+        </ReactMarkdown>
       </PopoverContent>
     </Popover>
   );

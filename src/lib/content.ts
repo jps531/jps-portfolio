@@ -47,7 +47,7 @@ export type EducationContent = CardContent & { notes: string[] };
 
 export type ProjectContent = CardContent & { content: string };
 
-/** A soft skill: its title, and the description its popover shows (plain text, not Markdown). */
+/** A soft skill: its title, and the description its popover shows, in Markdown. */
 export type SkillContent = { title: string; description: string };
 
 export type PassionContent = { title: string; content: string };
