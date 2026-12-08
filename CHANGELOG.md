@@ -4,6 +4,13 @@ What changed in each version of the site. The version live on the site is in its
 MAJOR.MINOR.PATCH: MAJOR for a change in what the site is (a redesign), MINOR for something new or
 changed that visitors see, PATCH for a fix ([CONTRIBUTING.md](CONTRIBUTING.md#releases)).
 
+## 0.3.8
+
+- **No more flash when switching between light and dark.** The header and the border around the
+  photo used to fade to the new colour while the box behind the name switched at once, so for a
+  moment the name sat in a block of the other colour. Every colour now switches together. The
+  header still shrinks smoothly on scroll.
+
 ## 0.3.7
 
 - **The Mississippi State link's text now reads "cse.msstate.edu"**, matching where it goes; it said

@@ -22,7 +22,7 @@ export const ProfilePicture = ({
       width={size}
       height={size}
       priority
-      className={`[transition:0.4s] motion-reduce:[transition:none] z-20 max-w-40 md:max-w-full rounded-full border-8 bg-jps-cream dark:bg-black border-jps-cream dark:border-black motion-safe:animate-jump-in motion-safe:animate-once ${className}`}
+      className={`[transition:width_0.4s,height_0.4s,border-width_0.4s] motion-reduce:[transition:none] z-20 max-w-40 md:max-w-full rounded-full border-8 bg-jps-cream dark:bg-black border-jps-cream dark:border-black motion-safe:animate-jump-in motion-safe:animate-once ${className}`}
     />
   );
 };
