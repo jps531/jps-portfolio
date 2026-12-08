@@ -87,3 +87,8 @@ in `package.json`. A major upgrade is made by hand, with CI to back it.
 known vulnerabilities: `postcss` inside `next`, and `postcss-selector-parser` inside
 `@tailwindcss/typography`. Remove an override once the package that pinned the old
 version no longer does (`pnpm audit` shows whether anything is still vulnerable).
+
+## License
+
+The code is under the MIT License. The site's words, the images, the résumé and the other files in
+`public/` are not: [LICENSE](LICENSE) says exactly what is covered.
