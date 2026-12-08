@@ -32,15 +32,15 @@ If a file is missing a field the page needs, the build stops and names the file 
 
 ## What's where
 
-| File                              | What it holds                                                                                                                                                       |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `intro.md`                        | `firstName`, `lastName` and `subtitles` for the header; the intro paragraph as the text                                                                             |
-| `experience/<company>/index.md`   | The company's card: `name`, `dateRange`, `location`, `headerImage`, `headerAlt`, `logoImage`, `logoAlt`, optional `link` and `linkTitle`, and `roles`, in order |
-| `experience/<company>/<role>.md`  | One role, named in `roles`: `title` and `dateRange`; its bullet points as the text                                                                                 |
-| `education/<school>.md`           | The school's card: the same card fields (`dateRange` and `location` optional), and `notes`, a list                                                                  |
-| `projects/<project>.md`           | The project's card: the same card fields (`location` isn't shown), and its description as the text                                                                  |
-| `skills/<skill>.md`               | `title`; the popover's description as the text. It's shown as plain text, not Markdown                                                                              |
-| `passions/<passion>.md`           | `title`; its text in Markdown                                                                                                                                       |
+| File                             | What it holds                                                                                                                                                   |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `intro.md`                       | `firstName`, `lastName` and `subtitles` for the header; the intro paragraph as the text                                                                         |
+| `experience/<company>/index.md`  | The company's card: `name`, `dateRange`, `location`, `headerImage`, `headerAlt`, `logoImage`, `logoAlt`, optional `link` and `linkTitle`, and `roles`, in order |
+| `experience/<company>/<role>.md` | One role, named in `roles`: `title` and `dateRange`; its bullet points as the text                                                                              |
+| `education/<school>.md`          | The school's card: the same card fields (`dateRange` and `location` optional), and `notes`, a list                                                              |
+| `projects/<project>.md`          | The project's card: the same card fields (`location` isn't shown), and its description as the text                                                              |
+| `skills/<skill>.md`              | `title`; the popover's description as the text, in Markdown                                                                                                     |
+| `passions/<passion>.md`          | `title`; its text in Markdown                                                                                                                                   |
 
 Images (`headerImage`, `logoImage`) are paths to files in `public/`.
 
