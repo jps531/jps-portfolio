@@ -99,7 +99,7 @@ export const msstateEducation: EducationCardProps = {
   logoImage: "/msstate.png",
   logoAlt: "Mississippi State University Logo",
   link: "https://cse.msstate.edu",
-  linkTitle: "cse.msstate.com",
+  linkTitle: "cse.msstate.edu",
   sideBarClass: "bg-msstate-maroon text-white",
   notes: [
     "B.S. in Software Engineering",
@@ -153,7 +153,7 @@ export const portfolioWebsiteProject: ProjectCardProps = {
   name: "This Website",
   dateRange: "2025",
   headerImage: "/headers/portfolio.webp",
-  headerAlt: "A Mississippi State Baseball Player",
+  headerAlt: "Downtown Starkville, MS",
   logoImage: "/favicon.png",
   logoAlt: "Paul Sullivan Portfolio Logo",
   link: "https://github.com/jps531/jps-portfolio",
