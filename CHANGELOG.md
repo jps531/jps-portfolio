@@ -4,6 +4,11 @@ What changed in each version of the site. The version live on the site is in its
 MAJOR.MINOR.PATCH: MAJOR for a change in what the site is (a redesign), MINOR for something new or
 changed that visitors see, PATCH for a fix ([CONTRIBUTING.md](CONTRIBUTING.md#releases)).
 
+## 0.3.6
+
+- **A "Skip to main content" link for keyboard users.** It's the first thing Tab reaches, appears in
+  the top-left corner only while it has focus, and moves focus past the header to the main content.
+
 ## 0.3.5
 
 - **Screen readers say when a link opens in a new tab.** Every link that opens a new tab (all 43 on
