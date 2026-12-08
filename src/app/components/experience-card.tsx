@@ -110,7 +110,9 @@ export const ExperienceCard = ({
                   className="h-3 w-3 text-jps-green dark:text-jps-cream"
                   aria-hidden="true"
                 />
-                <span className="text-jps-blue">{s.dateRange}</span>
+                <span className="text-jps-blue-dark dark:text-jps-blue-light">
+                  {s.dateRange}
+                </span>
               </span>
             </div>
             <div className="prose dark:prose-dark text-left prose-a:text-black dark:prose-a:text-jps-cream prose-li:font-medium prose-li:text-sm prose-li:text-black dark:prose-li:text-jps-cream prose-pre:text-black w-full !max-w-full">
