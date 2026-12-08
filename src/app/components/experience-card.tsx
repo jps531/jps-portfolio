@@ -58,21 +58,6 @@ export const ExperienceCard = ({
     useState<ExperienceSection[]>(sections);
 
   /**
-   * Updates the section content when the page loads.
-   */
-  useEffect(() => {
-    sections.map((s) => {
-      fetch(s.contentPath || "")
-        .then((response) => response.text())
-        .then((text) => updateSectionContent(s.title, text))
-        .catch((error) => console.error("Error fetching Markdown:", error));
-    });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  /** FUNCTIONS */
-
-  /**
    * Updates the section content.
    *
    * @param title the title of the section
@@ -91,6 +76,21 @@ export const ExperienceCard = ({
       setSectionsToDisplay(newSections);
     }
   };
+
+  /**
+   * Updates the section content when the page loads.
+   */
+  useEffect(() => {
+    sections.map((s) => {
+      fetch(s.contentPath || "")
+        .then((response) => response.text())
+        .then((text) => updateSectionContent(s.title, text))
+        .catch((error) => console.error("Error fetching Markdown:", error));
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  /** FUNCTIONS */
 
   /**
    * Displays the content for the experience.

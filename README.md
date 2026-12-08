@@ -7,7 +7,7 @@ once CI passes ([docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)).
 
 ## How it's built
 
-- **Next.js 15 (App Router) and React 19**, written in TypeScript. The whole site is one page,
+- **Next.js 16 (App Router) and React 19**, written in TypeScript. The whole site is one page,
   `src/app/page.tsx`, exported at build time as plain files in `out/`: nothing runs on a server.
 - **Tailwind CSS 3** for styling, with the site's colours in `tailwind.config.ts`, and
   [shadcn/ui](https://ui.shadcn.com) components (built on Radix UI) for the dropdown and popovers.
