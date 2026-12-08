@@ -10,7 +10,8 @@ changed that visitors see, PATCH for a fix ([CONTRIBUTING.md](CONTRIBUTING.md#re
   its icon, two across on wider screens. Clicking or tapping its name opens its description
   underneath, and an arrow shows it can open. Any number can be open at once. The pop-up they used
   before is gone.
-- **Three new principles:** Leadership, Responsible AI Usage and Active Learner.
+- **Three new principles:** Leadership, Responsible AI Usage and Active Learning.
+- **"Organized" is now "Organization".**
 
 ## 0.5.0
 

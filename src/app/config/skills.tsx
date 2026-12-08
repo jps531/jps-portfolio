@@ -64,7 +64,7 @@ export const softSkills: JSX.Element = (
       badgeClass="bg-gradient-to-tr from-violet-500 to-blue-400 text-black"
     />
     <SkillBadge
-      slug="organized"
+      slug="organization"
       icon={<MdChecklistRtl className="h-8 w-8 text-black" />}
       badgeClass="bg-gradient-to-tr from-orange-500 to-amber-400 text-black"
     />
@@ -104,7 +104,7 @@ export const softSkills: JSX.Element = (
       badgeClass="bg-gradient-to-tr from-cyan-500 to-sky-400 text-black"
     />
     <SkillBadge
-      slug="active-learner"
+      slug="active-learning"
       icon={<FaBookReader className="h-8 w-8 text-black" />}
       badgeClass="bg-gradient-to-tr from-yellow-500 to-lime-400 text-black"
     />
