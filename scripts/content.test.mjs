@@ -3,7 +3,7 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { loadContent, parseContentFile } from "../src/lib/content.ts";
@@ -17,6 +17,7 @@ test("every file in content/ reads without a problem", () => {
     "projects",
     "skills",
     "passions",
+    "toolGroups",
   ])
     assert.ok(
       Object.keys(content[folder]).length > 0,
@@ -50,6 +51,7 @@ test("a missing or wrong field stops the build, naming the file and the field", 
     "projects",
     "skills",
     "passions",
+    "tool-groups",
   ])
     mkdirSync(join(root, folder), { recursive: true });
   writeFileSync(
@@ -85,5 +87,18 @@ test("a missing or wrong field stops the build, naming the file and the field", 
   assert.throws(
     () => loadContent(root),
     /content\/experience\/acme\/dev\.md: "dateRange" is missing or isn't text/
+  );
+});
+
+test("every tool group has a heading in content/tool-groups/, and every heading a group", () => {
+  const inConfig = [
+    ...readFileSync("src/app/config/tools.tsx", "utf8").matchAll(
+      /slug: "([^"]+)"/g
+    ),
+  ].map((m) => m[1]);
+  assert.ok(inConfig.length > 0, "no tool groups found in tools.tsx");
+  assert.deepEqual(
+    [...inConfig].sort(),
+    Object.keys(loadContent().toolGroups).sort()
   );
 });

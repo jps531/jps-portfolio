@@ -28,8 +28,9 @@ export function contrast(a, b) {
   return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
 }
 
-/** A Tailwind colour name ("sky-500", "black") as #rrggbb. */
+/** A Tailwind colour name ("sky-500", "black"), or an exact one ("[#00add8]"), as #rrggbb. */
 function hex(name) {
+  if (/^\[#[0-9a-f]{6}\]$/i.test(name)) return name.slice(1, -1).toLowerCase();
   if (name === "black") return "#000000";
   if (name === "white") return "#ffffff";
   const [, family, shade] = name.match(/^([a-z]+)-(\d+)$/) ?? [];
@@ -40,6 +41,12 @@ function hex(name) {
   );
   return value;
 }
+
+/** The thin cream edge a badge gets in dark mode (src/app/config/tools.tsx). */
+const darkEdge = "dark:shadow-[inset_0_0_0_1px_rgb(243_235_225/0.6)]";
+
+/** The tool groups' card in dark mode: jps-cream (#f3ebe1) at 10% over the black page. */
+const darkCard = "#181816";
 
 /** Each badge in a config file: its title, background colours, and text and icon colours. */
 export function badges(source) {
@@ -62,7 +69,7 @@ export function badges(source) {
       const backgrounds = classes
         .filter(
           (c) =>
-            /^(bg|from|via|to)-[a-z]+(-\d+)?$/.test(c) &&
+            /^(bg|from|via|to)-([a-z]+(-\d+)?|\[#[0-9a-fA-F]{6}\])$/.test(c) &&
             !/^bg-gradient/.test(c)
         )
         .map((c) => c.replace(/^(bg|from|via|to)-/, ""));
@@ -70,7 +77,8 @@ export function badges(source) {
         block.match(
           /icon=\{<\w+ className="[^"]*\btext-([a-z]+(?:-\d+)?)"/
         )?.[1] ?? text;
-      return { title, backgrounds, text, icon };
+      const edge = classes.includes(darkEdge);
+      return { title, backgrounds, text, icon, edge };
     });
 }
 
@@ -96,6 +104,17 @@ for (const file of ["tools", "skills", "passions"]) {
     assert.deepEqual(failures, []);
   });
 }
+
+test("in dark mode, every tool badge that barely shows on its card (below 2:1) has the cream edge", () => {
+  const missing = badges(readFileSync("src/app/config/tools.tsx", "utf8"))
+    .filter(
+      ({ backgrounds, edge }) =>
+        !edge &&
+        Math.max(...backgrounds.map((bg) => contrast(hex(bg), darkCard))) < 2
+    )
+    .map(({ title }) => title);
+  assert.deepEqual(missing, []);
+});
 
 test("the contrast ratio matches WCAG's known values", () => {
   assert.equal(contrast("#000000", "#ffffff").toFixed(2), "21.00");

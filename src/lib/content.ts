@@ -52,6 +52,9 @@ export type SkillContent = { title: string; description: string };
 
 export type PassionContent = { title: string; content: string };
 
+/** A group of tools: its heading. Its tools are in src/app/config/tools.tsx. */
+export type ToolGroupContent = { title: string };
+
 /** Everything in content/. Each folder's entries are keyed by file name, without `.md`. */
 export type SiteContent = {
   intro: IntroContent;
@@ -60,6 +63,7 @@ export type SiteContent = {
   projects: Record<string, ProjectContent>;
   skills: Record<string, SkillContent>;
   passions: Record<string, PassionContent>;
+  toolGroups: Record<string, ToolGroupContent>;
 };
 
 /** A content file split into its header block and its body. */
@@ -216,6 +220,9 @@ export function loadContent(
     passions: each("passions", (file, { data, body }) => ({
       title: field(file, data, "title", "string"),
       content: body,
+    })),
+    toolGroups: each("tool-groups", (file, { data }) => ({
+      title: field(file, data, "title", "string"),
     })),
   };
 }
