@@ -4,6 +4,11 @@ What changed in each version of the site. The version live on the site is in its
 MAJOR.MINOR.PATCH: MAJOR for a change in what the site is (a redesign), MINOR for something new or
 changed that visitors see, PATCH for a fix ([CONTRIBUTING.md](CONTRIBUTING.md#releases)).
 
+## 0.3.10
+
+- **The "This Website" project now says it's built with Next.js 16**, which it has been since the
+  upgrade; it said Next.js 15.
+
 ## 0.3.9
 
 - **The card and passion text is part of the page itself**, instead of loading a moment after it.
