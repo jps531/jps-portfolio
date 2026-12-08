@@ -4,6 +4,13 @@ What changed in each version of the site. The version live on the site is in its
 MAJOR.MINOR.PATCH: MAJOR for a change in what the site is (a redesign), MINOR for something new or
 changed that visitors see, PATCH for a fix ([CONTRIBUTING.md](CONTRIBUTING.md#releases)).
 
+## 0.3.7
+
+- **The Mississippi State link's text now reads "cse.msstate.edu"**, matching where it goes; it said
+  "cse.msstate.com".
+- **The "This Website" header photo's alt text is now "Downtown Starkville, MS"**, where it had the
+  Hail State Unis photo's description.
+
 ## 0.3.6
 
 - **A "Skip to main content" link for keyboard users.** It's the first thing Tab reaches, appears in
