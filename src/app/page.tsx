@@ -26,6 +26,7 @@ import { tools } from "./config/tools";
 import { softSkills } from "./config/skills";
 import { PiStarFill } from "react-icons/pi";
 import { passions } from "./config/passions";
+import { skipLinkText } from "./config/accessibility-text";
 
 /**
  * The App Home page.
@@ -290,8 +291,20 @@ export default function Home() {
   return (
     <div className="flex w-full font-montserrat bg-jps-cream dark:bg-black items-center justify-items-center min-h-screen">
       <div className="flex flex-col row-start-2 items-center w-full h-full">
+        {/* Hidden until it has keyboard focus. It moves focus to the main content, which takes
+            focus without showing an outline, as it isn't a control. */}
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-xl focus:bg-black focus:text-jps-cream focus:px-4 focus:py-2 focus:font-bold dark:focus:bg-jps-cream dark:focus:text-black"
+        >
+          {skipLinkText}
+        </a>
         {appHeader}
-        <main className="flex flex-col items-center w-full">
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="flex flex-col items-center w-full focus:outline-none scroll-mt-72"
+        >
           {appIntro}
           {appSections}
         </main>
