@@ -59,7 +59,7 @@ export const softSkills: JSX.Element = (
       badgeClass="bg-gradient-to-tr from-orange-500 to-rose-400 text-black"
     />
     <SkillBadge
-      slug="success-driven"
+      slug="success"
       icon={<PiConfettiBold className="h-8 w-8 text-black" />}
       badgeClass="bg-gradient-to-tr from-violet-500 to-blue-400 text-black"
     />

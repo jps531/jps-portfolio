@@ -11,7 +11,9 @@ changed that visitors see, PATCH for a fix ([CONTRIBUTING.md](CONTRIBUTING.md#re
   underneath, and an arrow shows it can open. Any number can be open at once. The pop-up they used
   before is gone.
 - **Three new principles:** Leadership, Responsible AI Usage and Active Learning.
-- **"Organized" is now "Organization".**
+- **"Organized" is now "Organization", and "Success Driven" is now "Success".**
+- **Small wording fixes** in the Organization, Success, Customer Interaction, Clear, Consistent
+  Designs and Empathy descriptions.
 
 ## 0.5.0
 
