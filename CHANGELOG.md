@@ -7,8 +7,9 @@ changed that visitors see, PATCH for a fix ([CONTRIBUTING.md](CONTRIBUTING.md#re
 ## 0.3.1
 
 - **Less movement for visitors who ask for it.** When a device's "reduce motion" setting is on, cards
-  and badges no longer grow on hover, the headshot no longer jumps in, and the header changes size at
-  once instead of animating. Nothing changes for anyone else.
+  and badges no longer grow on hover, the headshot no longer jumps in, the header changes size at once
+  instead of animating, and the dark-mode menu and soft-skill pop-ups appear without fading or
+  zooming. Nothing changes for anyone else.
 
 ## 0.2.1
 
