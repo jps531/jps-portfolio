@@ -4,6 +4,13 @@ What changed in each version of the site. The version live on the site is in its
 MAJOR.MINOR.PATCH: MAJOR for a change in what the site is (a redesign), MINOR for something new or
 changed that visitors see, PATCH for a fix ([CONTRIBUTING.md](CONTRIBUTING.md#releases)).
 
+## 0.4.0
+
+- **The Camgian card has a green gradient**, like the Adtran card's: from the dark forest green,
+  through a moss green and the Camgian logo's green, to lime. It runs diagonally top to bottom on
+  wider screens and left to right on a phone, and the card's text always sits on the dark end, so
+  it keeps its contrast.
+
 ## 0.3.12
 
 - **"When" is in italics in the Root Cause Analysis description**, where it showed with asterisks

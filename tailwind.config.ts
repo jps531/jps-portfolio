@@ -24,8 +24,12 @@ export default {
         "jps-blue-dark": "#0052B5",
         "jps-blue-light": "#4D94FF",
         "camgian-green": "#00AD50",
-        // The Camgian card's background: white text on camgian-green is 2.96:1, on this 16.75:1.
+        // The Camgian card's gradient. White text is 16.75:1 on camgian-forest and 7.20:1 on
+        // camgian-moss, but only 2.96:1 on camgian-green and 1.76:1 on camgian-lime, so the card's
+        // text sits on the forest part (src/app/config/card-colours.ts).
         "camgian-forest": "#112022",
+        "camgian-moss": "#385F4E",
+        "camgian-lime": "#B2CF53",
         "adtran-blue": "#049ccd",
         "adtran-green": "#88cb6c",
         "adtran-purple": "#4262f2",
