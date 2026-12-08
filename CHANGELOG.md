@@ -4,6 +4,12 @@ What changed in each version of the site. The version live on the site is in its
 MAJOR.MINOR.PATCH: MAJOR for a change in what the site is (a redesign), MINOR for something new or
 changed that visitors see, PATCH for a fix ([CONTRIBUTING.md](CONTRIBUTING.md#releases)).
 
+## 0.3.7
+
+- **A chosen Light or Dark theme now stays put.** Before, if the device switched between light and
+  dark while the page was open, the page followed it even after the visitor had picked Light or
+  Dark in the theme switcher. Now only "Use System Setting" follows the device.
+
 ## 0.3.6
 
 - **A "Skip to main content" link for keyboard users.** It's the first thing Tab reaches, appears in

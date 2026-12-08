@@ -1,7 +1,6 @@
-/* eslint-disable react-hooks/exhaustive-deps */
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -12,85 +11,75 @@ import {
 import { IoMoon, IoSunny } from "react-icons/io5";
 import { CgDarkMode } from "react-icons/cg";
 
+/** TYPES */
+
+type ThemeOptions = "light" | "dark" | "system";
+
+/** THE SAVED CHOICE */
+
+/** Sent on `window` when this tab saves a new choice, so the switcher re-reads it. */
+const THEME_CHANGE = "jps-theme-change";
+
+/**
+ * The visitor's choice, saved in localStorage as "light" or "dark". No saved choice means
+ * "system": follow the device's setting.
+ */
+const readTheme = (): ThemeOptions => {
+  const saved = localStorage.getItem("theme");
+  return saved === "light" || saved === "dark" ? saved : "system";
+};
+
+/** While the page is pre-rendered there's no localStorage, so the switcher starts at "system". */
+const readThemeWhilePrerendering = (): ThemeOptions => "system";
+
+const subscribeToTheme = (onChange: () => void) => {
+  window.addEventListener(THEME_CHANGE, onChange);
+  return () => window.removeEventListener(THEME_CHANGE, onChange);
+};
+
+/** Saves the visitor's choice ("system" forgets it) and tells the switcher. */
+const saveTheme = (theme: ThemeOptions) => {
+  if (theme === "system") {
+    localStorage.removeItem("theme");
+  } else {
+    localStorage.setItem("theme", theme);
+  }
+  window.dispatchEvent(new Event(THEME_CHANGE));
+};
+
 /**
  * The dark mode selector component.
  */
 export const DarkModeSelector = () => {
-  /** TYPES */
-
-  type ThemeOptions = "light" | "dark" | "system";
-
   /** HOOKS */
 
   /**
-   * The current theme state.
+   * The current theme: the visitor's saved choice, or "system".
    */
-  const [theme, setTheme] = useState<ThemeOptions>("system");
+  const theme = useSyncExternalStore(
+    subscribeToTheme,
+    readTheme,
+    readThemeWhilePrerendering
+  );
 
   /**
-   * Toggles the "dark" class on the document element.
-   */
-  const toggleDocumentDarkClass = () => {
-    document.documentElement.classList.toggle(
-      "dark",
-      theme === "dark" ||
-        (theme === "system" &&
-          window.matchMedia("(prefers-color-scheme: dark)").matches)
-    );
-  };
-
-  /**
-   * Actions taken when the theme value changes
+   * Puts the "dark" class on the document element to match the theme. While the theme is
+   * "system", it also follows the device's setting when that changes; a chosen light or dark
+   * stays put.
    */
   useEffect(() => {
-    // Set theme if local storage has conflicting value
-    if (theme === "system") {
-      const localTheme = localStorage.theme as ThemeOptions | undefined;
-      if (localTheme) {
-        // Kept as it was for the Next.js 16 upgrade; the theme switcher's own fix
-        // reworks this effect.
-        // eslint-disable-next-line react-hooks/set-state-in-effect
-        setTheme(localTheme);
-      }
-    }
+    const deviceDark = window.matchMedia("(prefers-color-scheme: dark)");
+    const apply = () =>
+      document.documentElement.classList.toggle(
+        "dark",
+        theme === "dark" || (theme === "system" && deviceDark.matches)
+      );
 
-    // Toggle the dark class on the document element
-    toggleDocumentDarkClass();
+    apply();
+    if (theme !== "system") return;
+    deviceDark.addEventListener("change", apply);
+    return () => deviceDark.removeEventListener("change", apply);
   }, [theme]);
-
-  /**
-   * Detects when the system setting for dark mode changes.
-   */
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-    mediaQuery.addEventListener("change", toggleDocumentDarkClass);
-  }, []);
-
-  /** FUNCTIONS */
-
-  /**
-   * Sets the theme to light.
-   */
-  const setLight = () => {
-    localStorage.theme = "light";
-    setTheme("light");
-  };
-
-  /**
-   * Sets the theme to dark.
-   */
-  const setDark = () => {
-    localStorage.theme = "dark";
-    setTheme("dark");
-  };
-
-  /**
-   * Sets the theme to system.
-   */
-  const setSystem = () => {
-    localStorage.removeItem("theme");
-    setTheme("system");
-  };
 
   /** RETURN */
 
@@ -110,15 +99,9 @@ export const DarkModeSelector = () => {
       <DropdownMenuContent className="text-jps-green dark:text-jps-cream w-fit font-montserrat uppercase font-semibold">
         <DropdownMenuRadioGroup
           value={theme}
-          onValueChange={(value) => {
-            if (value === "light") {
-              setLight();
-            } else if (value === "dark") {
-              setDark();
-            } else {
-              setSystem();
-            }
-          }}
+          onValueChange={(value) =>
+            saveTheme(value === "light" || value === "dark" ? value : "system")
+          }
         >
           <DropdownMenuRadioItem value="light">
             <div className="flex items-center gap-2">
