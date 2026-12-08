@@ -6,7 +6,7 @@ changed that visitors see, PATCH for a fix ([CONTRIBUTING.md](CONTRIBUTING.md#re
 
 ## 0.3.3
 
-- **Screen readers name the dark-mode button** "Theme Toggle", where before they announced only
+- **Screen readers name the dark-mode button** "Theme switcher", where before they announced only
   "button". Its icon is no longer read out.
 
 ## 0.3.2

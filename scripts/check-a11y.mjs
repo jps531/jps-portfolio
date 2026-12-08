@@ -93,6 +93,15 @@ try {
       ...options,
       reducedMotion: "reduce",
     });
+    // Only this site's own files load. Other sites (the Behance embed, Google Fonts, a news
+    // article's image) aren't this site's to check, and an embed that keeps its connection open
+    // would stop the page from ever going quiet. Fonts fall back to the browser's, which doesn't
+    // change any colour or text size axe checks.
+    await context.route("**/*", (route) =>
+      new URL(route.request().url()).origin === new URL(url).origin
+        ? route.continue()
+        : route.abort()
+    );
     const page = await context.newPage();
     await page.goto(url, { waitUntil: "networkidle" });
     await page.addScriptTag({ content: AXE });

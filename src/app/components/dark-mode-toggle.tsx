@@ -94,7 +94,7 @@ export const DarkModeSelector = () => {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        aria-label="Theme Toggle"
+        aria-label="Theme switcher"
         className="text-jps-green dark:text-jps-cream h-6 w-10 rounded-xl font-montserrat"
       >
         <div
