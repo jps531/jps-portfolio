@@ -29,10 +29,10 @@ export const SkillBadge = ({
 
   return (
     <Popover>
-      <PopoverTrigger>
+      <PopoverTrigger className="group rounded-xl focus-visible:outline-none">
         <div
           className={cn(
-            "bg-black cursor-pointer text-white min-w-72 flex flex-col gap-2 w-fit p-4 rounded-xl motion-safe:hover:scale-[101%] transition duration-200 ease-in-out hover:brightness-110",
+            "bg-black cursor-pointer text-white min-w-72 flex flex-col gap-2 w-fit p-4 rounded-xl motion-safe:hover:scale-[101%] transition duration-200 ease-in-out hover:ring-2 hover:ring-black hover:ring-offset-2 hover:ring-offset-jps-cream dark:hover:ring-jps-cream dark:hover:ring-offset-black group-focus-visible:ring-2 group-focus-visible:ring-black group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-jps-cream dark:group-focus-visible:ring-jps-cream dark:group-focus-visible:ring-offset-black",
             badgeClass
           )}
         >
