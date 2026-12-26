@@ -1,6 +1,7 @@
 import { JSX } from "react";
 import { SkillBadge } from "../components/skill-badge";
 import { GiCrown, GiPlantRoots, GiTeacher, GiTeamIdea } from "react-icons/gi";
+import { PiClipboardTextFill } from "react-icons/pi";
 import {
   RiEmpathizeFill,
   RiPresentationFill,
@@ -24,6 +25,11 @@ export const softSkills: JSX.Element = (
       badgeClass="bg-gradient-to-tr from-emerald-500 to-green-400 text-black"
     />
     <SkillBadge
+      slug="planning"
+      icon={<PiClipboardTextFill className="h-8 w-8 text-black" />}
+      badgeClass="bg-gradient-to-tr from-emerald-500 to-green-400 text-black"
+    />
+    <SkillBadge
       slug="mentorship"
       icon={<GiTeacher className="h-8 w-8 text-black" />}
       badgeClass="bg-gradient-to-tr from-blue-500 to-sky-400 text-black"
@@ -37,11 +43,6 @@ export const softSkills: JSX.Element = (
       slug="creativity"
       icon={<HiLightBulb className="h-8 w-8 text-black" />}
       badgeClass="bg-gradient-to-tr from-amber-500 to-yellow-400 text-black"
-    />
-    <SkillBadge
-      slug="meeting-facilitation"
-      icon={<PiMicrosoftTeamsLogoFill className="h-8 w-8 text-black" />}
-      badgeClass="bg-gradient-to-tr from-purple-500 to-violet-400 text-black"
     />
     <SkillBadge
       slug="cross-team-collaboration"

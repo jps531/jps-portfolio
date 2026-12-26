@@ -2,4 +2,4 @@
 title: Success
 ---
 
-One of the greatest feelings as a software engineer is seeing a completed project successfully delivered! When I'm developing a project, I'm driven by that vision of success, working tirelessly to make sure that the product is finished on time, meets my personal standard of quality, and meets the needs of the customer.
+One of the greatest feelings as a software engineer is seeing a completed project successfully delivered and used! When I'm developing a project, I'm driven by that vision of success, working to make sure that the product is finished on time, meets my personal standard of quality, and meets the needs of the customer.
