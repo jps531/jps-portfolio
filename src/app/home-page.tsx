@@ -205,7 +205,7 @@ export function HomePage({ content }: { content: SiteContent }) {
       titleClass="min-w-60"
       icon={<GiSkills className="h-5 w-5" />}
     >
-      <div className="flex flex-col md:flex-row flex-wrap justify-center items-center gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-2 items-start gap-4 w-full">
         {softSkills}
       </div>
     </Section>
